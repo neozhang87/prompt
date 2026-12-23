@@ -6,6 +6,7 @@ gen/schemas/
 *.gguf
 models/
 *.log
+.workbuddy/
 
 /release/
 /tmp/
