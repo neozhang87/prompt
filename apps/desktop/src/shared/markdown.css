@@ -1,0 +1,28 @@
+.markdownEditor {position:relative;display:flex;flex:1;min-height:0;min-width:0;width:100%}
+.markdownEditor>textarea {display:block;width:100%;min-width:0}
+.markdownEditor[data-preview=true]>textarea {visibility:hidden}
+.markdownPreview {position:absolute;inset:0;overflow:auto;cursor:text;user-select:text;white-space:normal;overflow-wrap:anywhere;padding:5px 2px}
+.appFrame .workspace .editor .markdownPreview {padding:0 var(--inset);font-size:13px;line-height:1.65}
+.projectDialog .markdownPreview,.characterForm .markdownPreview {border:1px solid var(--line);border-radius:6px;background:white;padding:9px 12px}
+.markdownBody {font:inherit;line-height:inherit;white-space:normal;overflow-wrap:anywhere;user-select:text}
+.markdownBody * {user-select:text}
+.markdownBody p,.markdownBody ul,.markdownBody ol,.markdownBody blockquote,.markdownBody pre,.markdownBody table {margin:0 0 .65em}
+.markdownBody>:last-child {margin-bottom:0}
+.markdownBody :is(h1,h2,h3,h4,h5,h6) {display:block;padding:0;margin:.75em 0 .4em;line-height:1.4;letter-spacing:normal;color:inherit}
+.markdownBody :is(h1,h2,h3,h4,h5,h6):first-child {margin-top:0}
+.markdownBody h1 {font-size:1.45em}
+.markdownBody h2 {font-size:1.25em}
+.markdownBody h3 {font-size:1.12em}
+.markdownBody ul,.markdownBody ol {padding-left:1.5em}
+.markdownBody li>p {margin-bottom:.3em}
+.markdownBody li>ul,.markdownBody li>ol {margin-bottom:.2em}
+.markdownBody pre {padding:8px;overflow:auto;background:#eef2ef;border-radius:4px;white-space:pre-wrap}
+.markdownBody code {font-family:Consolas,monospace;font-size:.94em;background:#eef2ef;border-radius:3px;padding:1px 3px}
+.markdownBody pre code {padding:0}
+.markdownBody blockquote {padding:0 10px;border-left:3px solid #aac3b1;color:#5f7367}
+.markdownBody table {border-collapse:collapse;width:max-content;max-width:100%;display:block;overflow:auto}
+.markdownBody th,.markdownBody td {border:1px solid var(--line);padding:5px 8px;text-align:left}
+.markdownBody th {background:#eff4f0}
+.markdownBody hr {border:0;border-top:1px solid var(--line);margin:8px 0}
+.markdownLink {color:var(--green);text-decoration:underline}
+.markdownPlain {white-space:pre-wrap}

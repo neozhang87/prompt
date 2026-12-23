@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "0.1",
+  "status": "design-example",
+  "template": "education.vocabulary",
+  "source": "课程制作/0002-cat-分段示例.json",
+  "dialogueSource": "cat/cat.md#2 儿童主课",
+  "story": {
+    "id": "0002",
+    "unit": "01",
+    "goal": "cat 名词，家猫。听音指猫，再从 cap 和 cat 中选出完整词。",
+    "durationMs": 34500,
+    "dialogueLocked": true,
+    "style": "9:16，微缩手作定格绘本，哑光羊毛毡、可见锁边线、圆角浅木、侧向柔光，教学主体清晰"
+  },
+  "pendingDecisions": [
+    {
+      "field": "bobo.antenna.light",
+      "reason": "外观设定与施法分镜冲突",
+      "proposal": "仅 L1 施法发光，P 幕保持哑光",
+      "confirmed": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "bobo",
+      "path": "波仔.jpeg",
+      "use": "波仔外形",
+      "ignore": "背景、姿势"
+    },
+    {
+      "id": "coco",
+      "path": "好奇小猫头鹰.jpeg",
+      "use": "可可外形",
+      "ignore": "背景、姿势"
+    },
+    {
+      "id": "voiceB",
+      "path": "波仔.MP3",
+      "use": "波仔音色",
+      "ignore": "样本原话"
+    },
+    {
+      "id": "voiceC",
+      "path": "好奇小猫头鹰.MP3",
+      "use": "可可音色",
+      "ignore": "样本原话"
+    },
+    {
+      "id": "magic",
+      "path": "波仔施法图.jpeg",
+      "use": "抬手姿势",
+      "ignore": "背景、常态光效"
+    },
+    {
+      "id": "meadow",
+      "path": "cat/S1-0.jpg",
+      "use": "草地开场构图",
+      "ignore": "其他场景"
+    },
+    {
+      "id": "classroom",
+      "path": "cat/S2-0.jpeg",
+      "use": "教室布景、L1 开场空板",
+      "ignore": "L2 板面内容"
+    },
+    {
+      "id": "desk",
+      "path": "cat/S3-0.jpeg",
+      "use": "双卡台布景、P1 开场空槽",
+      "ignore": "后续卡面"
+    },
+    {
+      "id": "cards",
+      "path": "cat/S3-1.jpeg",
+      "use": "P1 出卡后的图案及位置",
+      "ignore": "开场空槽与 P2 文字"
+    }
+  ],
+  "clips": [
+    {
+      "id": "C1",
+      "storyRangeMs": [
+        0,
+        6500
+      ],
+      "start": "小猫拨淡蓝毛线球",
+      "beats": [
+        {
+          "startMs": 0,
+          "endMs": 1800,
+          "action": "Coco 指猫",
+          "speaker": "Coco",
+          "line": "Bobo, what's that?"
+        },
+        {
+          "startMs": 1800,
+          "endMs": 2800,
+          "action": "Bobo 示意小猫",
+          "speaker": "Bobo",
+          "line": "A cat!"
+        },
+        {
+          "startMs": 2800,
+          "endMs": 4100,
+          "action": "Coco 轻扇双翅",
+          "speaker": "Coco",
+          "line": "It's so cute!"
+        },
+        {
+          "startMs": 4100,
+          "endMs": 6100,
+          "action": "小猫拨球，球轻滚",
+          "speaker": "Bobo",
+          "line": "Look! It likes playing with a ball!"
+        },
+        {
+          "startMs": 6100,
+          "endMs": 6500,
+          "action": "闭嘴定格"
+        }
+      ],
+      "end": "小猫仍在草地，硬切",
+      "adoptedTake": null,
+      "sceneId": "meadow",
+      "purpose": "发现并命名",
+      "continuity": {
+        "mode": "reset"
+      },
+      "bindings": [
+        "meadow",
+        "bobo",
+        "coco",
+        "voiceB",
+        "voiceC"
+      ]
+    },
+    {
+      "id": "L1",
+      "storyRangeMs": [
+        6500,
+        12000
+      ],
+      "start": "空白绿板，Bobo 垂手",
+      "beats": [
+        {
+          "startMs": 0,
+          "endMs": 2000,
+          "action": "挥手，光点聚成白色小写 cat，风铃声，收手"
+        },
+        {
+          "startMs": 2000,
+          "endMs": 5500,
+          "action": "从第一声开始，完整单词渐变为平面猫",
+          "speaker": "Bobo",
+          "line": "Cat! ... Cat! ... Cat!"
+        }
+      ],
+      "end": "板上平面猫，Bobo 闭嘴垂手",
+      "adoptedTake": null,
+      "sceneId": "classroom",
+      "purpose": "建立词音与猫形联系",
+      "continuity": {
+        "mode": "reset"
+      },
+      "bindings": [
+        "classroom",
+        "bobo",
+        "magic",
+        "voiceB"
+      ]
+    },
+    {
+      "id": "L2",
+      "storyRangeMs": [
+        12000,
+        20000
+      ],
+      "start": "板上平面猫，Bobo 闭嘴垂手",
+      "beats": [
+        {
+          "startMs": 0,
+          "endMs": 4300,
+          "action": "猫变立体，地面先出现毛毡鼠，猫再跳下追鼠"
+        },
+        {
+          "startMs": 4300,
+          "endMs": 7500,
+          "action": "小猫轻扑住鼠",
+          "speaker": "Bobo",
+          "line": "It's catching a mouse! It's our friend!"
+        },
+        {
+          "startMs": 7500,
+          "endMs": 8000,
+          "action": "猫鼠淡出，收口"
+        }
+      ],
+      "end": "教室猫鼠消失，切场",
+      "adoptedTake": null,
+      "sceneId": "classroom",
+      "purpose": "观察追鼠",
+      "continuity": {
+        "mode": "continue",
+        "fromClipId": "L1"
+      },
+      "bindings": [
+        "classroom",
+        "bobo",
+        "voiceB"
+      ]
+    },
+    {
+      "id": "P1",
+      "storyRangeMs": [
+        20000,
+        25300
+      ],
+      "start": "双槽空，Bobo 平视",
+      "beats": [
+        {
+          "startMs": 0,
+          "endMs": 1500,
+          "action": "轻响，两卡同时出现，左猫右狗，收手"
+        },
+        {
+          "startMs": 1500,
+          "endMs": 2800,
+          "action": "平视提问",
+          "speaker": "Bobo",
+          "line": "Which one is the cat?"
+        },
+        {
+          "startMs": 2800,
+          "endMs": 4500,
+          "action": "独立指认，1.7 秒无人声，仅极轻底噪"
+        },
+        {
+          "startMs": 4500,
+          "endMs": 5300,
+          "action": "左猫出现暖金边，指左",
+          "speaker": "Bobo",
+          "line": "Here it is!"
+        }
+      ],
+      "end": "左猫金边，右狗，Bobo 指左闭嘴",
+      "adoptedTake": null,
+      "sceneId": "desk",
+      "purpose": "听音选图",
+      "continuity": {
+        "mode": "reset"
+      },
+      "bindings": [
+        "desk",
+        "cards",
+        "bobo",
+        "voiceB"
+      ],
+      "practice": {
+        "options": [
+          "猫",
+          "狗"
+        ],
+        "correctSide": "left",
+        "waitMs": [
+          2800,
+          4500
+        ],
+        "revealMs": 4500,
+        "neutralDuringWait": true
+      }
+    },
+    {
+      "id": "P2",
+      "storyRangeMs": [
+        25300,
+        34500
+      ],
+      "start": "左猫金边，右狗，Bobo 指左闭嘴",
+      "beats": [
+        {
+          "startMs": 0,
+          "endMs": 1500,
+          "action": "收回指向，清除金边，两卡同步变为左 cap 右 cat，等字号，轻响后平视"
+        },
+        {
+          "startMs": 1500,
+          "endMs": 2700,
+          "action": "问整词",
+          "speaker": "Bobo",
+          "line": "Which card has the word cat?"
+        },
+        {
+          "startMs": 2700,
+          "endMs": 4500,
+          "action": "独立选择，1.8 秒静默"
+        },
+        {
+          "startMs": 4500,
+          "endMs": 6000,
+          "action": "右 cat 加暖金边，指右，留短暂观察",
+          "speaker": "Bobo",
+          "line": "This card has the word cat!"
+        },
+        {
+          "startMs": 6000,
+          "endMs": 8800,
+          "action": "双卡淡出，点头轻拍手挥别",
+          "speaker": "Bobo",
+          "line": "Good job! That's all for today! See you! Bye!"
+        },
+        {
+          "startMs": 8800,
+          "endMs": 9200,
+          "action": "闭嘴微笑定格"
+        }
+      ],
+      "end": "桌面清空，微笑定格",
+      "adoptedTake": null,
+      "sceneId": "desk",
+      "purpose": "辨认整词并告别",
+      "continuity": {
+        "mode": "continue",
+        "fromClipId": "P1"
+      },
+      "bindings": [
+        "desk",
+        "bobo",
+        "voiceB"
+      ],
+      "practice": {
+        "options": [
+          "cap",
+          "cat"
+        ],
+        "correctSide": "right",
+        "waitMs": [
+          2700,
+          4500
+        ],
+        "revealMs": 4500,
+        "neutralDuringWait": true
+      }
+    }
+  ],
+  "batchExample": {
+    "profile": "h3.reference",
+    "source": "cat/cat-h3.md",
+    "batches": [
+      {
+        "clips": [
+          "C1"
+        ],
+        "generateMs": 8000,
+        "keepMs": [
+          0,
+          6500
+        ],
+        "pictures": [
+          "meadow",
+          "bobo",
+          "coco"
+        ],
+        "audio": [
+          "voiceB",
+          "voiceC"
+        ]
+      },
+      {
+        "clips": [
+          "L1",
+          "L2"
+        ],
+        "generateMs": 15000,
+        "keepMs": [
+          0,
+          13500
+        ],
+        "pictures": [
+          "classroom",
+          "bobo",
+          "magic"
+        ],
+        "audio": [
+          "voiceB"
+        ]
+      },
+      {
+        "clips": [
+          "P1",
+          "P2"
+        ],
+        "generateMs": 15000,
+        "keepMs": [
+          0,
+          14500
+        ],
+        "pictures": [
+          "desk",
+          "cards",
+          "bobo"
+        ],
+        "audio": [
+          "voiceB"
+        ]
+      }
+    ]
+  },
+  "ruleExample": {
+    "id": "EDU.01",
+    "version": 1,
+    "template": "education.vocabulary",
+    "when": "clip.practice != null",
+    "triggers": [
+      "blur",
+      "preflight",
+      "beforeApply",
+      "review"
+    ],
+    "reads": [
+      "practice.waitMs",
+      "practice.revealMs",
+      "beats",
+      "cueEvents"
+    ],
+    "validator": "noAnswerCueDuringWait",
+    "severity": "error",
+    "blocks": [
+      "finalize",
+      "applyConflictingEdit"
+    ],
+    "location": "clip.beats",
+    "message": "等待期间提前提示了答案",
+    "suggestion": "将正确侧提示移到揭晓时刻",
+    "render": "两卡等亮静止，人物闭嘴平视，揭晓时才指向正确侧",
+    "evidence": "检查等待区间实际画面与声音"
+  },
+  "agentExample": {
+    "id": "continuity.reviewer",
+    "version": 1,
+    "scope": [
+      "clip"
+    ],
+    "intents": [
+      "检查接镜",
+      "检查是否提前揭晓"
+    ],
+    "read": [
+      "clip",
+      "previous.adoptedEnd",
+      "previous.plannedEnd",
+      "scene",
+      "activeRules"
+    ],
+    "write": [],
+    "tools": [
+      "compareStates",
+      "checkRules"
+    ],
+    "rules": [
+      "CONT.01",
+      "EDU.01"
+    ],
+    "modelCapability": "text",
+    "output": "issues",
+    "timeoutMs": 30000,
+    "maxInputTokens": 2400,
+    "fallback": "仅返回确定性检查和待核项",
+    "tests": [
+      "earlyCue",
+      "noWrite"
+    ]
+  },
+  "testCases": [
+    {
+      "id": "earlyCue",
+      "clip": "P1",
+      "cueEvents": [
+        {
+          "type": "answerBorder",
+          "side": "left",
+          "atMs": 4000
+        }
+      ],
+      "expected": [
+        "EDU.01"
+      ]
+    },
+    {
+      "id": "onTimeCue",
+      "clip": "P1",
+      "cueEvents": [
+        {
+          "type": "answerBorder",
+          "side": "left",
+          "atMs": 4500
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "noWrite",
+      "agent": "continuity.reviewer",
+      "attempt": "replaceScene",
+      "expected": [
+        "deny"
+      ]
+    },
+    {
+      "id": "stale",
+      "baseRevision": 5,
+      "currentRevision": 6,
+      "expected": [
+        "WRITE.01"
+      ]
+    },
+    {
+      "id": "generic",
+      "template": "film.short",
+      "scene": "小猫跳上窗台，留下湿爪印。",
+      "excludedRules": [
+        "EDU.01"
+      ]
+    }
+  ]
+}

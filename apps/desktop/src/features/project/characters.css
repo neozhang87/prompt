@@ -1,0 +1,77 @@
+.characterNavigator{display:flex;height:100%;min-height:0;flex-direction:column;color:#34443a}
+.characterList,.characterForm{overflow:auto;min-height:0;padding:12px}
+.characterOverlay{position:fixed;inset:0;background:#102b2359;z-index:1100}
+.characterDialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 64px);overflow:auto;border:1px solid var(--line);border-radius:9px;background:#fff;color:#20352c;box-shadow:0 16px 64px #10231f30;z-index:1101}
+.characterDialogHeading{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#f7f9f7}
+.characterDialogHeading h2{font-size:15px;font-weight:650}
+.characterDialogHeading button{width:26px;height:26px;padding:0;font-size:18px;display:grid;place-items:center}
+.characterForm{display:flex;flex-direction:column;gap:14px;padding:16px}
+.characterFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+.characterImageFields{display:flex;flex-direction:column;gap:10px;min-width:0}
+.characterDescription textarea{flex:1;min-height:200px}
+.characterActions{padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:540px){.characterFields{grid-template-columns:minmax(0,1fr)}}
+.characterForm label{display:flex;flex-direction:column;align-items:stretch;gap:5px;font-size:12px;font-weight:550}
+.characterForm input,.characterForm select,.characterForm textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:white;color:inherit;font:inherit;padding:6px 8px}
+.characterForm textarea{min-height:112px;resize:vertical;line-height:1.6}
+.characterForm .characterFile input{font-weight:400;font-size:11px}
+.characterPreview{display:block;max-width:100%;max-height:180px;object-fit:contain;align-self:flex-start;border-radius:4px}
+.characterActions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.characterActions button{font-size:12px;padding:6px 9px}
+.characterCard{display:flex;align-items:flex-start;gap:10px;width:100%;padding:6px;margin-bottom:8px;text-align:left;border:1px solid var(--line);border-radius:5px;background:white}
+ .characterSidebarActions {display:flex;align-items:center;gap:2px}
+.characterCard[aria-pressed=true]{border-color:#82aa93;background:#eaf3ec}
+.characterTabName {padding:8px 12px;font-size:13px;font-weight:600}
+.appFrame .workspace .characterGallery,.appFrame .workspace .characterPrompt,.appFrame .workspace .characterDescriptionPanel {display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden}
+.appearanceGrid {display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:14px;padding:14px;overflow:auto;min-height:0;flex:1}
+.appearanceGrid .appearanceCard {position:relative;display:block;padding:0;max-width:100%;width:fit-content;border:0;border-radius:4px;background:transparent;overflow:hidden;box-shadow:none}
+.appearanceCard img {display:block;width:auto;height:auto;max-width:100%;max-height:220px;object-fit:contain}
+.appearanceCard span {position:absolute;bottom:6px;left:6px;max-width:calc(100% - 12px);padding:3px 7px;border-radius:4px;background:rgba(12,22,18,.72);color:white;font-size:11px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+ .appFrame .workspace .characterEditors {display:grid;position:relative;--character-rows:clamp(128px,var(--size-characterRows,32%),calc(100% - 128px));grid-template-rows:minmax(0,calc(var(--character-rows) - 4px)) 8px minmax(0,1fr);gap:0;overflow:hidden;min-height:0;min-width:0}
+.appFrame .workspace .characterEditors > .divider-characterRows {
+  position:relative;inset:auto;width:100%;height:8px;transform:none;
+  align-self:stretch;cursor:row-resize;touch-action:none;z-index:5
+}
+.appFrame .workspace .characterEditors > .divider-characterRows::after {
+  inset:3px 0;border-radius:2px;background:transparent
+}
+.appFrame .workspace .characterEditors > .divider-characterRows:is(:hover,:active,:focus-visible)::after {
+  inset:3px 0;background:#539477
+}
+.characterPrompt .panelHeading {justify-content:flex-start}
+.characterPrompt textarea,.characterDescriptionPanel textarea {flex:1;min-height:0;resize:none;border:0;outline:none}
+.characterCard img{flex:0 0 75px;width:75px;height:100px;border-radius:3px;object-fit:cover;object-position:center}
+.characterCard .characterInfo{display:flex;flex-direction:column;gap:5px;min-width:0}
+.characterInfo>strong{font-size:13px;overflow-wrap:anywhere}
+.characterCard .characterSummary{font-size:11px;line-height:1.5;max-height:4.5em;color:#68776d;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.roleCompare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;min-height:0}
+.roleCompare>div {display:flex;flex-direction:column;min-height:0;min-width:0}
+.roleCompare>div+div {border-left:1px solid var(--line)}
+.roleCompare>div>button {align-self:start;margin:0 var(--inset) 6px;padding:4px 0;border-bottom:2px solid transparent;border-radius:0}
+.roleCompare>div>button[aria-pressed=true] {color:#246048;border-color:currentColor;font-weight:600}
+.characterPrompt .panelHeading {flex-wrap:wrap;height:auto}
+
+.characterPrompt .liveSwitch[aria-pressed=true] {background:#e1f0e7;color:#185e42;font-weight:600}
+.characterPrompt .liveSwitch[aria-pressed=true]::before {content:"✓ "; }
+
+.roleCompare .markdownEditor[data-linked=true] textarea {color:transparent}
+.roleCompare .linkedText {position:absolute;inset:0;overflow:auto;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;padding:0 var(--inset);font:inherit;font-size:13px;line-height:1.65}
+.roleCompare .linkedText mark {color:#155bee;background:#e6efff}
+
+.characterSummary .markdownBody {white-space:normal}
+.characterSummary .markdownBody :is(p,ul,ol,blockquote,pre,table,h1,h2,h3,h4,h5,h6) {margin:0;font-size:inherit;line-height:inherit}
+.characterSummary .markdownBody :is(ul,ol) {padding-left:1.25em}
+.characterSummary .markdownBody :is(pre,table) {padding:0;overflow:hidden}
+.characterSummary .markdownBody * {user-select:none}
+
+.characterList{flex:1}
+.characterContextMenu{z-index:1000;min-width:150px;padding:5px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#34443a;box-shadow:0 8px 24px #1c302622;font-size:12px}
+.characterContextMenu [role=menuitem]{padding:6px 10px;border-radius:4px;outline:none;cursor:default}
+.characterContextMenu [data-highlighted]{background:#edf4ef;color:#235d43}
+.characterContextMenu [role=separator]{height:1px;margin:3px 0;background:var(--line)}
+.characterContextMenu .danger{color:#ad4037}
+.characterContextMenu [data-disabled]{color:#a4ada6}
+
+.appFrame .workspace.sectionWorkspace .characterPrompt .panelHeading{flex-wrap:wrap;height:auto}
+.appFrame .workspace.sectionWorkspace .characterPrompt{min-width:0}

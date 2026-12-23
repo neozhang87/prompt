@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "apps/desktop/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+specta = { version = "=1.0.5", features = ["typescript"] }
+core-domain = { path = "crates/core-domain" }
+core-engine = { path = "crates/core-engine" }
+local-model = { path = "crates/local-model" }
+anyhow = "1"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."candle-core"]
+opt-level = 3
+debug-assertions = false
+
+[profile.dev.package."candle-transformers"]
+opt-level = 2
+
+[profile.dev.package."candle-nn"]
+opt-level = 2
+

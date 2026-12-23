@@ -1,0 +1,1566 @@
+{
+  "schemaVersion": 1,
+  "basicGroups": [
+    {"id":"output","name":"视频输出","fields":["video.aspectRatio","video.resolution","video.clipDuration","video.episodeDuration","video.outputLanguage"]},
+    {"id":"creative","name":"创作要求","fields":["business.tags","art.styleAnchor","business.requirements","business.prohibitions"]}
+  ],
+  "groups": [
+    {
+      "id": "video",
+      "name": "视频规格",
+      "fields": [
+        {
+          "id": "aspectRatio",
+          "label": "画面比例",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "16:9、9:16、1:1、4:3、3:2、2.35:1、自定义",
+          "options": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:2",
+            "2.35:1",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "resolution",
+          "label": "目标分辨率",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "720P、1080P、2K、4K、自定义",
+          "options": [
+            "720P",
+            "1080P",
+            "2K",
+            "4K",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "frameRate",
+          "label": "目标帧率",
+          "type": "number",
+          "default": "",
+          "constraint": "default",
+          "description": "正数，例如 12、24、25、30、60 FPS",
+          "min": 1,
+          "unit": "FPS",
+          "step": 1
+        },
+        {
+          "id": "clipDuration",
+          "label": "单片段默认时长",
+          "type": "number",
+          "default": "",
+          "constraint": "default",
+          "description": "大于 0，单位秒",
+          "min": 0.1,
+          "unit": "秒",
+          "step": 0.1
+        },
+        {
+          "id": "episodeDuration",
+          "label": "单集目标时长",
+          "type": "number",
+          "default": "",
+          "constraint": "default",
+          "description": "大于 0，单位秒",
+          "min": 0.1,
+          "unit": "秒",
+          "step": 0.1
+        },
+        {
+          "id": "shotCount",
+          "label": "默认镜头数量",
+          "type": "number",
+          "default": "",
+          "constraint": "default",
+          "description": "正整数或自动",
+          "min": 1,
+          "unit": "",
+          "step": 1
+        },
+        {
+          "id": "shotStructure",
+          "label": "镜头结构",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "单镜头、多镜头、长镜头、自动",
+          "options": [
+            "单镜头",
+            "多镜头",
+            "长镜头",
+            "自动"
+          ]
+        },
+        {
+          "id": "outputLanguage",
+          "label": "提示词输出语言",
+          "type": "select",
+          "default": "双语",
+          "constraint": "default",
+          "description": "中文、英文、双语",
+          "options": [
+            "中文",
+            "英文",
+            "双语",
+            "自动"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "name": "美术风格",
+      "fields": [
+        {
+          "id": "medium",
+          "label": "表现形式",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "真人实拍、3D 动画、2D 动画、定格动画、动态漫画、混合媒介",
+          "options": [
+            "真人实拍",
+            "3D 动画",
+            "2D 动画",
+            "定格动画",
+            "动态漫画",
+            "混合媒介",
+            "自动"
+          ]
+        },
+        {
+          "id": "artStyle",
+          "label": "美术风格",
+          "type": "tags",
+          "default": "",
+          "constraint": "default",
+          "description": "写实、卡通、国风、赛璐璐、绘本、像素、水墨、手作微缩"
+        },
+        {
+          "id": "era",
+          "label": "视觉时代",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "古代、现代、近未来、未来、架空、自定义",
+          "options": [
+            "古代",
+            "现代",
+            "近未来",
+            "未来",
+            "架空",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "detailLevel",
+          "label": "细节程度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "简约、中等、精细、超精细",
+          "options": [
+            "简约",
+            "中等",
+            "精细",
+            "超精细",
+            "自动"
+          ]
+        },
+        {
+          "id": "realism",
+          "label": "写实程度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "高度风格化、半写实、写实",
+          "options": [
+            "高度风格化",
+            "半写实",
+            "写实",
+            "自动"
+          ]
+        },
+        {
+          "id": "styleAnchor",
+          "label": "画面与美术风格",
+          "type": "textarea",
+          "default": "",
+          "constraint": "default",
+          "description": "贯穿项目的视觉特征、工艺与表现说明"
+        },
+        {
+          "id": "styleReferences",
+          "retired": true,
+          "label": "风格参考图",
+          "type": "asset",
+          "default": "",
+          "constraint": "default",
+          "description": "关联一个或多个项目图片资源"
+        }
+      ]
+    },
+    {
+      "id": "materialColor",
+      "name": "材质与色彩",
+      "fields": [
+        {
+          "id": "subjectMaterials",
+          "label": "主体材质",
+          "type": "tags",
+          "default": "",
+          "constraint": "default",
+          "description": "皮肤、毛绒、羊毛毡、织物、黏土、塑料、金属、木材、玻璃等"
+        },
+        {
+          "id": "environmentMaterials",
+          "label": "场景材质",
+          "type": "tags",
+          "default": "",
+          "constraint": "default",
+          "description": "木材、石材、布料、纸张、金属、陶瓷等"
+        },
+        {
+          "id": "surfaceTexture",
+          "label": "表面质感",
+          "type": "tags",
+          "default": "",
+          "constraint": "default",
+          "description": "哑光、光滑、粗糙、半透明、金属反射"
+        },
+        {
+          "id": "colorTone",
+          "label": "主色调",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "暖色、冷色、中性、自定义",
+          "options": [
+            "暖色",
+            "冷色",
+            "中性",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "colorScheme",
+          "label": "色彩方案",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "单色、互补色、邻近色、电影配色、自定义",
+          "options": [
+            "单色",
+            "互补色",
+            "邻近色",
+            "电影配色",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "saturation",
+          "label": "饱和度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "低、中、高、自动",
+          "options": [
+            "低",
+            "中",
+            "高",
+            "自动"
+          ]
+        },
+        {
+          "id": "contrast",
+          "label": "色彩对比度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "低、中、高、自动",
+          "options": [
+            "低",
+            "中",
+            "高",
+            "自动"
+          ]
+        },
+        {
+          "id": "palette",
+          "label": "色彩参考",
+          "type": "fieldGroup",
+          "default": "",
+          "constraint": "default",
+          "description": "色值、用途、色彩参考图片"
+        },
+        {
+          "id": "materialConsistency",
+          "label": "材质一致性",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "严格、允许指定变化、自动",
+          "options": [
+            "严格",
+            "允许指定变化",
+            "自动"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "name": "摄影与构图",
+      "fields": [
+        {
+          "id": "shotScale",
+          "label": "默认景别",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "大远景、远景、全景、中景、近景、特写、大特写、自动",
+          "options": [
+            "大远景",
+            "远景",
+            "全景",
+            "中景",
+            "近景",
+            "特写",
+            "大特写",
+            "自动"
+          ]
+        },
+        {
+          "id": "cameraAngle",
+          "label": "默认拍摄角度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "平视、俯视、仰视、鸟瞰、低机位、自动",
+          "options": [
+            "平视",
+            "俯视",
+            "仰视",
+            "鸟瞰",
+            "低机位",
+            "自动"
+          ]
+        },
+        {
+          "id": "cameraSupport",
+          "label": "默认机位",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "固定三脚架、手持、稳定器、航拍、轨道、自动",
+          "options": [
+            "固定三脚架",
+            "手持",
+            "稳定器",
+            "航拍",
+            "轨道",
+            "自动"
+          ]
+        },
+        {
+          "id": "cameraHeight",
+          "label": "机位高度规范",
+          "type": "text",
+          "default": "",
+          "constraint": "default",
+          "description": "平视主体、贴近地面、指定高度或自定义"
+        },
+        {
+          "id": "lens",
+          "label": "镜头焦距倾向",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "广角、标准、长焦、微距、自定义、自动",
+          "options": [
+            "广角",
+            "标准",
+            "长焦",
+            "微距",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "depthOfField",
+          "label": "景深",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "深景深、浅景深、自动",
+          "options": [
+            "深景深",
+            "浅景深",
+            "自动"
+          ]
+        },
+        {
+          "id": "composition",
+          "label": "构图方式",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "居中、三分法、对称、引导线、留白、自动",
+          "options": [
+            "居中",
+            "三分法",
+            "对称",
+            "引导线",
+            "留白",
+            "自动"
+          ]
+        },
+        {
+          "id": "subjectPosition",
+          "label": "主体位置",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "居中、偏左、偏右、自动",
+          "options": [
+            "居中",
+            "偏左",
+            "偏右",
+            "自动"
+          ]
+        },
+        {
+          "id": "focusMode",
+          "label": "对焦方式",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "固定对焦、跟随对焦、焦点转移、自动",
+          "options": [
+            "固定对焦",
+            "跟随对焦",
+            "焦点转移",
+            "自动"
+          ]
+        },
+        {
+          "id": "spatialScale",
+          "label": "场景规模",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "微缩、室内、街道、城市、宏观、史诗级、自动",
+          "options": [
+            "微缩",
+            "室内",
+            "街道",
+            "城市",
+            "宏观",
+            "史诗级",
+            "自动"
+          ]
+        },
+        {
+          "id": "cameraStability",
+          "label": "摄影稳定性",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "完全稳定、轻微浮动、自然手持、剧烈晃动、自动",
+          "options": [
+            "完全稳定",
+            "轻微浮动",
+            "自然手持",
+            "剧烈晃动",
+            "自动"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editing",
+      "name": "运镜与剪辑",
+      "fields": [
+        {
+          "id": "movementStrategy",
+          "label": "运镜策略",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "固定为主、适度运镜、动态运镜、自动",
+          "options": [
+            "固定为主",
+            "适度运镜",
+            "动态运镜",
+            "自动"
+          ]
+        },
+        {
+          "id": "allowedMoves",
+          "label": "允许的运镜",
+          "type": "multiSelect",
+          "default": "",
+          "constraint": "default",
+          "description": "推、拉、摇、移、跟随、环绕、升降、航拍、固定",
+          "options": [
+            "推",
+            "拉",
+            "摇",
+            "移",
+            "跟随",
+            "环绕",
+            "升降",
+            "航拍",
+            "固定"
+          ]
+        },
+        {
+          "id": "movementSpeed",
+          "label": "运镜速度",
+          "type": "select",
+          "default": "根据剧情",
+          "constraint": "default",
+          "description": "极慢、慢、中、快、根据剧情",
+          "options": [
+            "极慢",
+            "慢",
+            "中",
+            "快",
+            "根据剧情",
+            "自动"
+          ]
+        },
+        {
+          "id": "editingRhythm",
+          "label": "剪辑节奏",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "舒缓、适中、紧凑、快速、自动",
+          "options": [
+            "舒缓",
+            "适中",
+            "紧凑",
+            "快速",
+            "自动"
+          ]
+        },
+        {
+          "id": "transitions",
+          "label": "转场方式",
+          "type": "multiSelect",
+          "default": "",
+          "constraint": "default",
+          "description": "硬切、淡入淡出、叠化、遮挡转场、匹配剪辑",
+          "options": [
+            "硬切",
+            "淡入淡出",
+            "叠化",
+            "遮挡转场",
+            "匹配剪辑"
+          ]
+        },
+        {
+          "id": "shotContinuity",
+          "label": "镜头连续性",
+          "type": "select",
+          "default": "普通",
+          "constraint": "default",
+          "description": "严格、普通、允许跳切",
+          "options": [
+            "严格",
+            "普通",
+            "允许跳切",
+            "自动"
+          ]
+        },
+        {
+          "id": "screenAxis",
+          "label": "轴线规则",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "保持方向、允许有动机的跨轴、自动",
+          "options": [
+            "保持方向",
+            "允许有动机的跨轴",
+            "自动"
+          ]
+        },
+        {
+          "id": "shotEnding",
+          "label": "镜头结束要求",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "保持稳定、动作结束、预留转场、自动",
+          "options": [
+            "保持稳定",
+            "动作结束",
+            "预留转场",
+            "自动"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "name": "光影与氛围",
+      "fields": [
+        {
+          "id": "lightSource",
+          "label": "光源类型",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "自然光、室内灯光、摄影棚光、月光、混合光、自动",
+          "options": [
+            "自然光",
+            "室内灯光",
+            "摄影棚光",
+            "月光",
+            "混合光",
+            "自动"
+          ]
+        },
+        {
+          "id": "keyDirection",
+          "label": "主光方向",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "正面、侧面、背面、顶光、自动",
+          "options": [
+            "正面",
+            "侧面",
+            "背面",
+            "顶光",
+            "自动"
+          ]
+        },
+        {
+          "id": "lightSoftness",
+          "label": "光线软硬",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "柔光、中等、硬光、自动",
+          "options": [
+            "柔光",
+            "中等",
+            "硬光",
+            "自动"
+          ]
+        },
+        {
+          "id": "colorTemperature",
+          "label": "色温倾向",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "冷色、暖色、中性、自动",
+          "options": [
+            "冷色",
+            "暖色",
+            "中性",
+            "自动"
+          ]
+        },
+        {
+          "id": "lightIntensity",
+          "label": "光照强度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "低、中、高、自动",
+          "options": [
+            "低",
+            "中",
+            "高",
+            "自动"
+          ]
+        },
+        {
+          "id": "shadows",
+          "label": "阴影表现",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "柔和、清晰、强烈、多层次、自动",
+          "options": [
+            "柔和",
+            "清晰",
+            "强烈",
+            "多层次",
+            "自动"
+          ]
+        },
+        {
+          "id": "lightingContrast",
+          "label": "明暗对比",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "低反差、中反差、高反差、自动",
+          "options": [
+            "低反差",
+            "中反差",
+            "高反差",
+            "自动"
+          ]
+        },
+        {
+          "id": "atmosphere",
+          "label": "环境氛围",
+          "type": "tags",
+          "default": "",
+          "constraint": "default",
+          "description": "温馨、神秘、压抑、梦幻、史诗、自然"
+        },
+        {
+          "id": "volumetricLight",
+          "label": "体积光",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "禁用、适度、明显、自动",
+          "options": [
+            "禁用",
+            "适度",
+            "明显",
+            "自动"
+          ]
+        },
+        {
+          "id": "highlightControl",
+          "label": "高光控制",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "柔和、自然、强烈、禁止过曝、自动",
+          "options": [
+            "柔和",
+            "自然",
+            "强烈",
+            "禁止过曝",
+            "自动"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "name": "动作与表演",
+      "fields": [
+        {
+          "id": "motionStyle",
+          "label": "动作风格",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "写实、卡通夸张、定格、武术、机械、自动",
+          "options": [
+            "写实",
+            "卡通夸张",
+            "定格",
+            "武术",
+            "机械",
+            "自动"
+          ]
+        },
+        {
+          "id": "motionAmplitude",
+          "label": "动作幅度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "微动作、小幅、中幅、大幅、自动",
+          "options": [
+            "微动作",
+            "小幅",
+            "中幅",
+            "大幅",
+            "自动"
+          ]
+        },
+        {
+          "id": "actingIntensity",
+          "label": "表演强度",
+          "type": "select",
+          "default": "自然",
+          "constraint": "default",
+          "description": "克制、自然、鲜明、夸张、自动",
+          "options": [
+            "克制",
+            "自然",
+            "鲜明",
+            "夸张",
+            "自动"
+          ]
+        },
+        {
+          "id": "motionSpeed",
+          "label": "动作速度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "慢速、正常、快速、自动",
+          "options": [
+            "慢速",
+            "正常",
+            "快速",
+            "自动"
+          ]
+        },
+        {
+          "id": "motionComplexity",
+          "label": "动作复杂度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "简单、中等、复杂、自动",
+          "options": [
+            "简单",
+            "中等",
+            "复杂",
+            "自动"
+          ]
+        },
+        {
+          "id": "physics",
+          "label": "物理规律",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "真实物理、风格化物理、自定义世界规则",
+          "options": [
+            "真实物理",
+            "风格化物理",
+            "自定义世界规则",
+            "自动"
+          ]
+        },
+        {
+          "id": "expression",
+          "label": "表情控制",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "细腻、自然、夸张、自动",
+          "options": [
+            "细腻",
+            "自然",
+            "夸张",
+            "自动"
+          ]
+        },
+        {
+          "id": "backgroundMotion",
+          "label": "背景动态",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "静止、轻微动态、丰富动态、自动",
+          "options": [
+            "静止",
+            "轻微动态",
+            "丰富动态",
+            "自动"
+          ]
+        },
+        {
+          "id": "interaction",
+          "label": "多角色互动",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "独立表演、交替互动、同步动作、自动",
+          "options": [
+            "独立表演",
+            "交替互动",
+            "同步动作",
+            "自动"
+          ]
+        },
+        {
+          "id": "motionTransition",
+          "label": "动作过渡",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "连续平滑、定格跳动、爆发式、自动",
+          "options": [
+            "连续平滑",
+            "定格跳动",
+            "爆发式",
+            "自动"
+          ]
+        },
+        {
+          "id": "actionRequirements",
+          "label": "动作补充规范",
+          "type": "textarea",
+          "default": "",
+          "constraint": "default",
+          "description": "动作因果、接触、受力、惯性和稳定性要求"
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "name": "特效与视觉效果",
+      "fields": [
+        {
+          "id": "effectPolicy",
+          "label": "特效策略",
+          "type": "select",
+          "default": "按需",
+          "constraint": "default",
+          "description": "禁用、按需、丰富",
+          "options": [
+            "禁用",
+            "按需",
+            "丰富",
+            "自动"
+          ]
+        },
+        {
+          "id": "effectTypes",
+          "label": "特效类型",
+          "type": "multiSelect",
+          "default": "",
+          "constraint": "default",
+          "description": "魔法、粒子、能量、烟雾、火焰、水流、天气等",
+          "options": [
+            "魔法",
+            "粒子",
+            "能量",
+            "烟雾",
+            "火焰",
+            "水流",
+            "天气等"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "effectStyle",
+          "label": "特效风格",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "写实、卡通、漫画、抽象、手作风格、自动",
+          "options": [
+            "写实",
+            "卡通",
+            "漫画",
+            "抽象",
+            "手作风格",
+            "自动"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "effectIntensity",
+          "label": "特效强度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "轻微、中等、强烈、自动",
+          "options": [
+            "轻微",
+            "中等",
+            "强烈",
+            "自动"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "particleDensity",
+          "label": "粒子密度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "稀疏、中等、密集、自动",
+          "options": [
+            "稀疏",
+            "中等",
+            "密集",
+            "自动"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "emission",
+          "label": "发光强度",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "柔和、中等、强烈、自动",
+          "options": [
+            "柔和",
+            "中等",
+            "强烈",
+            "自动"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "bloom",
+          "label": "光晕表现",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "禁用、轻微、明显、自动",
+          "options": [
+            "禁用",
+            "轻微",
+            "明显",
+            "自动"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "objectInteraction",
+          "label": "物体交互",
+          "type": "multiSelect",
+          "default": "",
+          "constraint": "default",
+          "description": "物理碰撞、光照交互、贴合主体、无",
+          "options": [
+            "物理碰撞",
+            "光照交互",
+            "贴合主体",
+            "无"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "dissipation",
+          "label": "消散方式",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "自然消失、渐隐、粒子分解、自定义、自动",
+          "options": [
+            "自然消失",
+            "渐隐",
+            "粒子分解",
+            "自定义",
+            "自动"
+          ],
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        },
+        {
+          "id": "effectRequirements",
+          "label": "特效补充规范",
+          "type": "textarea",
+          "default": "",
+          "constraint": "default",
+          "description": "触发条件、光照联动、边界与禁止效果",
+          "visibleWhen": {
+            "field": "effects.effectPolicy",
+            "not": "禁用"
+          }
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "声音与对白",
+      "fields": [
+        {
+          "id": "audioMode",
+          "label": "声音制作方式",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "原生音频、后期配音、无声、自动",
+          "options": [
+            "原生音频",
+            "后期配音",
+            "无声",
+            "自动"
+          ]
+        },
+        {
+          "id": "dialogueLanguage",
+          "label": "对白语言",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "中文、英文、其他语言、混合",
+          "options": [
+            "中文",
+            "英文",
+            "其他语言",
+            "混合",
+            "自动"
+          ]
+        },
+        {
+          "id": "pronunciation",
+          "label": "发音规范",
+          "type": "text",
+          "default": "",
+          "constraint": "default",
+          "description": "美式英语、英式英语、普通话、自定义"
+        },
+        {
+          "id": "speakingRate",
+          "label": "对白语速",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "慢速、正常、快速、自动",
+          "options": [
+            "慢速",
+            "正常",
+            "快速",
+            "自动"
+          ]
+        },
+        {
+          "id": "dialogueFidelity",
+          "label": "台词保真",
+          "type": "select",
+          "default": "原文锁定",
+          "constraint": "default",
+          "description": "原文锁定、允许润色、允许改写",
+          "options": [
+            "原文锁定",
+            "允许润色",
+            "允许改写",
+            "自动"
+          ]
+        },
+        {
+          "id": "lipSync",
+          "label": "口型同步",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "严格、普通、无需同步",
+          "options": [
+            "严格",
+            "普通",
+            "无需同步",
+            "自动"
+          ]
+        },
+        {
+          "id": "dialogueTurns",
+          "label": "多人对白",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "严格交替、自然交谈、允许重叠",
+          "options": [
+            "严格交替",
+            "自然交谈",
+            "允许重叠",
+            "自动"
+          ]
+        },
+        {
+          "id": "ambience",
+          "label": "环境声",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "禁用、轻微、自然、丰富、自动",
+          "options": [
+            "禁用",
+            "轻微",
+            "自然",
+            "丰富",
+            "自动"
+          ]
+        },
+        {
+          "id": "soundEffects",
+          "label": "动作音效",
+          "type": "select",
+          "default": "按需",
+          "constraint": "default",
+          "description": "禁用、按需、突出",
+          "options": [
+            "禁用",
+            "按需",
+            "突出",
+            "自动"
+          ]
+        },
+        {
+          "id": "music",
+          "label": "背景音乐",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "无、轻音乐、电影配乐、电子音乐、自定义、自动",
+          "options": [
+            "无",
+            "轻音乐",
+            "电影配乐",
+            "电子音乐",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "audioPriority",
+          "label": "音轨优先关系",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "对白优先、均衡、音乐优先",
+          "options": [
+            "对白优先",
+            "均衡",
+            "音乐优先",
+            "自动"
+          ]
+        },
+        {
+          "id": "silencePolicy",
+          "label": "静默策略",
+          "type": "select",
+          "default": "自动",
+          "constraint": "default",
+          "description": "保留停顿、自动补充环境声、连续声音、自动",
+          "options": [
+            "保留停顿",
+            "自动补充环境声",
+            "连续声音",
+            "自动"
+          ]
+        },
+        {
+          "id": "voiceConsistency",
+          "label": "声音连贯性要求",
+          "type": "textarea",
+          "default": "",
+          "constraint": "default",
+          "description": "角色音色、音量、发音和配音方式的共同要求"
+        }
+      ]
+    },
+    {
+      "id": "screenText",
+      "name": "文字与屏幕内容",
+      "fields": [
+        {
+          "id": "subtitles",
+          "label": "字幕策略",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "禁止、允许、后期添加",
+          "options": [
+            "禁止",
+            "允许",
+            "后期添加",
+            "自动"
+          ]
+        },
+        {
+          "id": "visibleText",
+          "label": "画面文字",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "禁止、仅允许指定文字、允许",
+          "options": [
+            "禁止",
+            "仅允许指定文字",
+            "允许",
+            "自动"
+          ]
+        },
+        {
+          "id": "textLanguage",
+          "label": "文字语言",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "中文、英文、混合、自定义",
+          "options": [
+            "中文",
+            "英文",
+            "混合",
+            "自定义",
+            "自动"
+          ]
+        },
+        {
+          "id": "uiElements",
+          "label": "UI 元素",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "禁止、按需、允许",
+          "options": [
+            "禁止",
+            "按需",
+            "允许",
+            "自动"
+          ]
+        },
+        {
+          "id": "branding",
+          "label": "品牌标识",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "禁止、仅指定标识、允许",
+          "options": [
+            "禁止",
+            "仅指定标识",
+            "允许",
+            "自动"
+          ]
+        },
+        {
+          "id": "textFidelity",
+          "label": "指定文字保真",
+          "type": "select",
+          "default": "严格",
+          "constraint": "default",
+          "description": "严格、普通",
+          "options": [
+            "严格",
+            "普通",
+            "自动"
+          ]
+        },
+        {
+          "id": "textPlacement",
+          "label": "文字出现方式",
+          "type": "multiSelect",
+          "default": "",
+          "constraint": "default",
+          "description": "道具文字、场景文字、后期叠加",
+          "options": [
+            "道具文字",
+            "场景文字",
+            "后期叠加"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuity",
+      "name": "连续性与一致性",
+      "fields": [
+        {
+          "id": "identity",
+          "label": "角色身份一致性",
+          "type": "select",
+          "default": "严格",
+          "constraint": "default",
+          "description": "严格、普通",
+          "options": [
+            "严格",
+            "普通",
+            "自动"
+          ]
+        },
+        {
+          "id": "appearance",
+          "label": "角色外观一致性",
+          "type": "select",
+          "default": "严格",
+          "constraint": "default",
+          "description": "严格、允许指定变化",
+          "options": [
+            "严格",
+            "允许指定变化",
+            "自动"
+          ]
+        },
+        {
+          "id": "voice",
+          "label": "角色声音一致性",
+          "type": "select",
+          "default": "严格",
+          "constraint": "default",
+          "description": "严格、普通",
+          "options": [
+            "严格",
+            "普通",
+            "自动"
+          ]
+        },
+        {
+          "id": "wardrobe",
+          "label": "服装连续性",
+          "type": "select",
+          "default": "按剧情变化",
+          "constraint": "default",
+          "description": "锁定、按剧情变化",
+          "options": [
+            "锁定",
+            "按剧情变化",
+            "自动"
+          ]
+        },
+        {
+          "id": "environmentLayout",
+          "label": "场景布局一致性",
+          "type": "select",
+          "default": "严格",
+          "constraint": "default",
+          "description": "严格、允许变化",
+          "options": [
+            "严格",
+            "允许变化",
+            "自动"
+          ]
+        },
+        {
+          "id": "propState",
+          "label": "道具状态连续性",
+          "type": "select",
+          "default": "严格",
+          "constraint": "default",
+          "description": "严格、普通",
+          "options": [
+            "严格",
+            "普通",
+            "自动"
+          ]
+        },
+        {
+          "id": "relativeScale",
+          "label": "角色相对大小",
+          "type": "select",
+          "default": "固定比例",
+          "constraint": "default",
+          "description": "固定比例、允许变化",
+          "options": [
+            "固定比例",
+            "允许变化",
+            "自动"
+          ]
+        },
+        {
+          "id": "spatialRelation",
+          "label": "角色空间关系",
+          "type": "select",
+          "default": "按照分镜变化",
+          "constraint": "default",
+          "description": "固定、按照分镜变化",
+          "options": [
+            "固定",
+            "按照分镜变化",
+            "自动"
+          ]
+        },
+        {
+          "id": "timeContinuity",
+          "label": "时间连续性",
+          "type": "select",
+          "default": "",
+          "constraint": "default",
+          "description": "严格、允许跳跃",
+          "options": [
+            "严格",
+            "允许跳跃",
+            "自动"
+          ]
+        },
+        {
+          "id": "lightContinuity",
+          "label": "光影连续性",
+          "type": "select",
+          "default": "按剧情变化",
+          "constraint": "default",
+          "description": "严格、按剧情变化",
+          "options": [
+            "严格",
+            "按剧情变化",
+            "自动"
+          ]
+        },
+        {
+          "id": "clipConnection",
+          "label": "前后镜头衔接",
+          "type": "select",
+          "default": "普通",
+          "constraint": "default",
+          "description": "严格、普通、独立片段",
+          "options": [
+            "严格",
+            "普通",
+            "独立片段",
+            "自动"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "name": "业务规范",
+      "fields": [
+        {
+          "id": "tags",
+          "label": "自定义规范标签",
+          "type": "tags",
+          "default": "",
+          "constraint": "default"
+        },
+        {
+          "id": "requirements",
+          "label": "必须遵守的制作要求",
+          "type": "textarea",
+          "default": "",
+          "constraint": "default"
+        },
+        {
+          "id": "prohibitions",
+          "label": "禁止出现的内容",
+          "type": "textarea",
+          "default": "",
+          "constraint": "locked"
+        }
+      ]
+    }
+  ]
+}
+

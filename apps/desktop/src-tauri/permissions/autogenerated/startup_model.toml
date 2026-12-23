@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-startup-model"
+description = "Enables the startup_model command without any pre-configured scope."
+commands.allow = ["startup_model"]
+
+[[permission]]
+identifier = "deny-startup-model"
+description = "Denies the startup_model command without any pre-configured scope."
+commands.deny = ["startup_model"]

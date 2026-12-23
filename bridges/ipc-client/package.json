@@ -1,0 +1,5 @@
+{
+  "name":"@studio/ipc-client","private":true,"type":"module",
+  "exports":{".":"./src/index.ts"},
+  "dependencies":{"@tauri-apps/api":"^2.12.4"}
+}

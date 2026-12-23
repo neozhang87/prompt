@@ -1,0 +1,31 @@
+
+.appFrame,.appFrame .workspace,.appFrame .right,.materialsColumns,#project-materials-slot {position:relative}
+.appFrame {--dock:clamp(48px,var(--size-dock,48px),96px);--side:clamp(190px,var(--size-side,clamp(200px,18vw,240px)),calc(100% - var(--dock) - 540px))}
+.appFrame>.activityRail {flex-basis:var(--dock)}
+.appFrame>.activityRail button {width:100%}
+.appFrame>.sidePanel {flex-basis:var(--side)}
+.appFrame .workspace {--split:clamp(245px,var(--size-split,46%),calc(100% - 245px));grid-template-columns:calc(var(--split) - 4px) minmax(0,1fr)}
+.appFrame .storyBody[data-view=overview] {--story-main:clamp(300px,var(--size-storyMain,69%),calc(100% - 250px));grid-template-columns:minmax(0,calc(var(--story-main) - 8px)) 8px minmax(250px,1fr);gap:0}
+.appFrame .storyBody[data-view=overview]>.left {grid-column:1}
+.appFrame .storyBody[data-view=overview]>.storyInfo {grid-column:3}
+.appFrame .sectionWorkspace>.right {--rows:clamp(140px,var(--size-rows,50%),calc(100% - 140px))}
+.appFrame .sectionWorkspace>.right>.sourceCard:first-of-type {flex:0 0 calc(var(--rows) - 4px)}
+#project-materials-slot {flex-basis:clamp(118px,var(--size-board,156px),max(156px,calc(100% - 400px)))}
+.materialsColumns {--videos:clamp(130px,var(--size-videos,max(165px,20%)),calc(100% - 280px));--images:clamp(150px,var(--size-images,calc(100% - max(155px,19%) - max(165px,20%))),calc(100% - var(--videos) - 130px));grid-template-columns:var(--images) minmax(0,1fr) var(--videos)}
+.materialsColumns>.materialVideo {border-right:0}
+.divider {position:absolute;z-index:3;top:0;bottom:0;width:8px;transform:translateX(-50%);cursor:col-resize;touch-action:none;outline:none}
+.divider::after {content:"";position:absolute;inset:0 3px;border-radius:2px}
+.divider:is(:hover,:active,:focus-visible)::after {background:#539477}
+.divider-dock {left:var(--dock)}
+.divider-side {left:calc(var(--dock) + var(--side))}
+.menuHidden>.divider-side {display:none}
+.divider-split {left:var(--split)}
+.divider-storyMain {left:calc(var(--story-main) - 4px)}
+.divider-images {left:var(--images)}
+.divider-videos {left:calc(100% - var(--videos))}
+.divider[aria-orientation=horizontal] {left:0;right:0;bottom:auto;height:8px;width:auto;transform:translateY(-50%);cursor:row-resize}
+.divider[aria-orientation=horizontal]::after {inset:3px 0}
+.divider-rows {top:var(--rows)}
+.divider-board {top:-4px}
+
+

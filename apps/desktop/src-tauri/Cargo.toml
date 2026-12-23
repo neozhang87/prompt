@@ -1,0 +1,32 @@
+[package]
+name = "prompt-studio"
+edition.workspace = true
+version.workspace = true
+autobins = false
+
+[[bin]]
+name = "prompt-studio"
+path = "src/main.rs"
+
+[[bin]]
+name = "prompt-studio-editor"
+path = "src/bin/editor.rs"
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+uuid = { version = "1", features = ["v4"] }
+tempfile = "3"
+rfd = "0.17"
+core-domain.workspace = true
+core-engine.workspace = true
+local-model.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

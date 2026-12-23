@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-translate-settings"
+description = "Enables the translate_settings command without any pre-configured scope."
+commands.allow = ["translate_settings"]
+
+[[permission]]
+identifier = "deny-translate-settings"
+description = "Denies the translate_settings command without any pre-configured scope."
+commands.deny = ["translate_settings"]

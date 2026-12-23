@@ -1,0 +1,8 @@
+[package]
+name = "core-domain"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+serde.workspace = true
+specta.workspace = true

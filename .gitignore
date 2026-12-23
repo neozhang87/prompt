@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+gen/schemas/
+*.safetensors
+*.gguf
+models/
+*.log
+
+/release/
+/tmp/

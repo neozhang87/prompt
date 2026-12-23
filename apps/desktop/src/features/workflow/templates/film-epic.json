@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "film.epic@1",
+  "name": "史诗奇幻",
+  "defaults": {
+    "video.aspectRatio": "2.35:1",
+    "camera.spatialScale": "史诗级",
+    "camera.shotScale": "大远景",
+    "camera.lens": "广角",
+    "lighting.volumetricLight": "明显",
+    "editing.movementStrategy": "动态运镜"
+  },
+  "businessFields": [
+    {
+      "id": "worldRules",
+      "label": "世界运行规则",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "scale",
+      "label": "史诗场面规模",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    }
+  ]
+}

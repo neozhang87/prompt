@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-launch-editor"
+description = "Enables the launch_editor command without any pre-configured scope."
+commands.allow = ["launch_editor"]
+
+[[permission]]
+identifier = "deny-launch-editor"
+description = "Denies the launch_editor command without any pre-configured scope."
+commands.deny = ["launch_editor"]

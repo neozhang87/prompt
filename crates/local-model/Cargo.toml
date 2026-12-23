@@ -1,0 +1,18 @@
+[package]
+name = "local-model"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+core-domain.workspace = true
+core-engine.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+candle-core = "0.11.1"
+candle-nn = "0.11.1"
+candle-transformers = "0.11.1"
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+
+
+[dev-dependencies]
+tempfile = '3'

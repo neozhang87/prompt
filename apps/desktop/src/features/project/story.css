@@ -1,0 +1,55 @@
+.storyRoot {display:flex;flex:1;flex-direction:column;min-height:0;min-width:0;gap:var(--space);container-type:inline-size}
+.storyBar,.storyBlock h3 {display:flex;align-items:center;gap:6px;background:#f8faf9;border-bottom:1px solid #dce5df;padding:0 10px}
+.storyBar {flex-wrap:wrap}
+.storyBar button,.storyBlock button {background:transparent;border:0;border-radius:0;font-size:12px;height:34px;padding:0 8px;color:#53655c}
+.storyBar button[aria-pressed=true] {box-shadow:inset 0 -2px #245f49;color:#245f49;font-weight:600;background:white}
+.storyBar button:hover,.storyBlock button:hover {background:#eaf3ed}
+.storyBar label,.storyBlock button {margin-left:auto}
+.appFrame .storyRoot .storyBody {grid-template-columns:minmax(0,1fr)}
+.appFrame .storyRoot .storyBody[data-view=overview] {--story-main:clamp(300px,var(--size-storyMain,69%),calc(100% - 250px));grid-template-columns:minmax(0,calc(var(--story-main) - 8px)) 8px minmax(250px,1fr);gap:0}
+.appFrame .storyRoot .storyBody[data-view=overview]>.left {grid-column:1}
+.appFrame .storyRoot .storyBody[data-view=overview]>.storyInfo {grid-column:3}
+.storyInfo {display:flex;flex-direction:column;min-width:0;gap:var(--space)}
+.storyBlock {background:white;border:1px solid #dce5df;border-radius:6px;overflow-wrap:anywhere;padding-bottom:10px;font-size:13px}
+.storyBlock h3 {margin:0 0 10px;min-height:35px;font-size:13px}
+.storyBlock strong,.storyBlock p {display:block;margin:5px 12px;white-space:pre-wrap;line-height:1.65}
+.storyBlock p {color:#52665b}
+.storyBlock [data-level=warning] {color:#945808}
+@container (max-width:620px) {
+  .appFrame .storyRoot .storyBody[data-view=overview] {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,3fr) minmax(0,2fr);gap:var(--space)}
+  .appFrame .storyRoot .storyBody[data-view=overview]>.left,.appFrame .storyRoot .storyBody[data-view=overview]>.storyInfo {grid-column:1}
+  .divider-storyMain {display:none}
+}
+.appFrame .storyBody[data-view=overview]>.left {overflow:hidden}
+.storyRoles {flex:0 0 176px;max-height:34%;display:flex;flex-direction:column;min-height:0;padding-bottom:0;overflow:hidden}
+.storyRoles h3 {flex:none;margin-bottom:0}
+.storyRoleList {flex:1 1 0;display:flex;gap:10px;overflow:auto;padding:10px;min-height:0;align-items:flex-start}
+.storyRoleList button {flex:0 0 74px;width:74px;height:auto;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:4px;overflow:hidden}
+.storyRoleList img {width:74px;height:96px;object-fit:cover;object-position:center;border-radius:4px}
+.storyRoleList span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.storyAssetHeading{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 10px;min-height:36px;border-bottom:1px solid #dce5df;background:#f8faf9}
+.storyAssetHeading strong{margin:0}
+.storyAssetTabs{display:flex;gap:3px;align-items:center}
+.storyAssetHeading button{height:28px;margin:0;padding:0 8px;border-radius:4px}
+.storyAssetHeading>button{margin-left:auto}
+.storyAssetTabs button[aria-pressed=true]{background:#e5efe7;color:#245f49;font-weight:600}
+.storyRoleList button{margin:0;flex:0 0 92px;width:92px}
+.storyRoleList img{width:92px;height:100px}
+.storyAssetDialog textarea{min-height:120px;resize:vertical}
+
+.storySpecTags {display:flex;flex-wrap:wrap;gap:5px;padding:4px 12px 8px}
+.storySpecTags span {font-size:11px;line-height:1.35;padding:3px 7px;border:1px solid #e2e7e4;border-radius:4px;color:#596c60;background:#f5f7f5}
+.storySpecTags span:first-child {background:#e8f3ea;border-color:#d1e6d5;color:#306b49}
+.storySpecField {padding:4px 12px}
+.storySpecField small {display:block;color:#77877d;font-size:11px;margin-bottom:4px}
+.storySpecField p {margin:0;padding:8px;background:#f7f9f7;border:1px solid #e7ece8;border-radius:6px;font-size:12px;white-space:pre-wrap}
+.storySpecAvoid p {background:#fff5f4;border-color:#f3dfdc;color:#a44b43}
+.storySpecDetails {margin:8px 12px 0;font-size:11px;color:#65776b}
+.storySpecDetails summary {cursor:pointer}
+.storySpecDetails p {margin:6px 0 0;font-size:12px}
+.storySpecTags {gap:4px;padding:3px 10px 6px}
+.storySpecTags span {border-radius:3px;padding:3px 6px;font-size:11px}
+.storySpecField {padding:5px 10px}
+.storySpecField small {font-size:11px;font-weight:500}
+.storySpecField p {border-radius:4px;line-height:1.6}
+.storySpecDetails {margin:6px 10px 0}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "film.series@1",
+  "name": "连续短剧",
+  "defaults": {
+    "video.aspectRatio": "9:16",
+    "camera.shotScale": "中景",
+    "editing.editingRhythm": "紧凑"
+  },
+  "businessFields": [
+    {
+      "id": "audience",
+      "label": "目标观众",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "emotion",
+      "label": "情绪基调",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "conflict",
+      "label": "冲突推进方式",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "ending",
+      "label": "单集收束方式",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    }
+  ]
+}

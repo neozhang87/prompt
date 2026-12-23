@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "music.video@1",
+  "name": "音乐 MV",
+  "defaults": {
+    "audio.audioPriority": "音乐优先"
+  },
+  "businessFields": [
+    {
+      "id": "musicStyle",
+      "label": "音乐风格",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "bpm",
+      "label": "节拍 BPM",
+      "type": "number",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "beatSync",
+      "label": "节奏同步",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "musicStructure",
+      "label": "音乐段落与画面结构",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    }
+  ]
+}

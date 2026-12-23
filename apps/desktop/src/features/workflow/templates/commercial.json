@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "commercial@1",
+  "name": "广告宣传",
+  "defaults": {
+    "camera.shotScale": "特写",
+    "lighting.lightSource": "摄影棚光",
+    "lighting.lightSoftness": "柔光"
+  },
+  "businessFields": [
+    {
+      "id": "brandColors",
+      "label": "品牌色",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "productLock",
+      "label": "产品外观锁定",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "salesPoints",
+      "label": "核心卖点",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "packaging",
+      "label": "包装文字",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "channel",
+      "label": "投放渠道",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    }
+  ]
+}

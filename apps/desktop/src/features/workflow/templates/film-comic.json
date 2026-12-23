@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "film.comic@1",
+  "name": "动态漫剧",
+  "defaults": {
+    "video.aspectRatio": "9:16",
+    "art.medium": "动态漫画",
+    "editing.editingRhythm": "快速",
+    "performance.motionTransition": "定格跳动"
+  },
+  "businessFields": [
+    {
+      "id": "layers",
+      "label": "漫画分层",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "poses",
+      "label": "关键姿态",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "limitedMotion",
+      "label": "有限动画规范",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "speedLines",
+      "label": "速度线与分格规范",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    }
+  ]
+}

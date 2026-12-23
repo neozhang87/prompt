@@ -1,0 +1,9 @@
+[package]
+name = "core-engine"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+core-domain.workspace = true
+anyhow.workspace = true
+regex = "1"

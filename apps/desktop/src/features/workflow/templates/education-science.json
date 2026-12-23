@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "education.science@1",
+  "name": "科普教育",
+  "defaults": {
+    "audio.audioPriority": "对白优先"
+  },
+  "businessFields": [
+    {
+      "id": "knowledgeGoal",
+      "label": "知识目标",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "difficulty",
+      "label": "知识难度",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "accuracy",
+      "label": "科学事实准确性",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "scale",
+      "label": "可视化比例",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "terms",
+      "label": "术语规范",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    }
+  ]
+}

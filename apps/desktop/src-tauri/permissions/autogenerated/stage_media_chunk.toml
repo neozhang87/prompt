@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stage-media-chunk"
+description = "Enables the stage_media_chunk command without any pre-configured scope."
+commands.allow = ["stage_media_chunk"]
+
+[[permission]]
+identifier = "deny-stage-media-chunk"
+description = "Denies the stage_media_chunk command without any pre-configured scope."
+commands.deny = ["stage_media_chunk"]

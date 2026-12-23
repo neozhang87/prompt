@@ -1,0 +1,1312 @@
+.appHeader {
+  height: 40px;
+  padding: 0 0 0 8px;
+  gap: 8px;
+  user-select: none;
+}
+header .brand {
+  font-size: 14px;
+  gap: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+header .brand img {
+  width: 24px;
+}
+header .trail {
+  flex: 1;
+  min-width: 12px;
+  text-align: left;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #8a968e;
+  font-size: 12px;
+}
+header .model span {
+  max-width: 18vw;
+}
+header .model button {
+  padding: 5px 9px;
+}
+.windowControls {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+}
+.windowControls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #35433c;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.windowControls button:hover {
+  background: #e9ecea;
+  color: #17231d;
+}
+.windowControls button:active {
+  background: #dce1dd;
+}
+.windowControls svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.windowControls .closeWindow:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+.windowControls .closeWindow:active {
+  background: #a91f13;
+  color: #fff;
+}
+.appHeader .model {
+  position: relative;
+  gap: 0;
+  margin-left: auto;
+}
+body:has(.projectDialog[open]) .appHeader .model {
+  display: none;
+}
+.appHeader .model .modelDropdownTrigger {
+  display: flex;
+  max-width: 310px;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: #202e28;
+  font-size: 12px;
+}
+.appHeader .model .modelDropdownTrigger:enabled:hover {
+  background: #edf4ef;
+  color: var(--green);
+}
+.appHeader .modelDropdownTrigger > svg:first-child {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  padding: 2px;
+  border-radius: 4px;
+  background: #eaf3eb;
+  color: var(--green);
+}
+.appHeader .model .modelDropdownLabel {
+  color: inherit;
+  display: block;
+  max-width: min(220px, 20vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.appHeader .modelDropdownLabel:before {
+  display: none;
+  content: none;
+}
+.appHeader .model .modelChevron {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.modelDropdownMenu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 5px);
+  right: 0;
+  width: 258px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 30px #203c2c1a;
+  color: #202e28;
+}
+.modelMenuCurrent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 9px;
+}
+.modelMenuCurrent i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #89978e;
+}
+.modelMenuCurrent i.loaded {
+  background: #39a66a;
+}
+.appHeader .model .modelMenuCurrent span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #202e28;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.modelMenuCurrent span:before {
+  display: none;
+  content: none;
+}
+.modelMenuCurrent small {
+  color: #58685f;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.modelMenuDivider {
+  height: 1px;
+  margin: 3px 5px;
+  background: var(--line);
+}
+.modelDropdownMenu button[role="menuitem"] {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: 5px;
+  color: #202e28;
+  text-align: left;
+  font-size: 12px;
+}
+.modelDropdownMenu button[role="menuitem"]:enabled:hover {
+  background: #edf4ef;
+  color: var(--green);
+}
+.modelDropdownMenu button[role="menuitem"]:disabled {
+  color: #89978e;
+}
+.projectPickerSlot {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.headerProjectPicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 10px;
+  border-left: 1px solid #e2e8e3;
+}
+.headerProjectPicker select {
+  width: 200px;
+  max-width: 24vw;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 6px 24px 6px 8px;
+  background: #fff;
+  color: #3c5145;
+  font:
+    13px "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.headerProjectPicker select:hover {
+  border-color: #d9e3db;
+  background: #f8faf8;
+}
+.headerProjectPicker select:focus-visible {
+  outline: 2px solid #529379;
+  outline-offset: 1px;
+}
+.appFrame {
+  --space: 8px;
+  --inset: 12px;
+  display: flex;
+  height: calc(100% - 40px);
+  overflow: hidden;
+  background: #f4f6f3;
+}
+.activityRail {
+  display: flex;
+  flex: 0 0 48px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 3px;
+  background: #eef1ee;
+  border-right: 1px solid #e0e5e1;
+}
+.activityRail button {
+  display: flex;
+  width: 40px;
+  height: 44px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 7px;
+  color: #738078;
+}
+.activityRail button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.activityRail button small {
+  font-size: 10px;
+  color: inherit;
+}
+.activityRail button.active {
+  background: #fff;
+  color: #255e48;
+  box-shadow: 0 1px 4px #22332812;
+}
+.sidePanel {
+  display: flex;
+  flex: 0 0 clamp(200px, 18vw, 240px);
+  min-width: 190px;
+  flex-direction: column;
+  background: #fafbfa;
+  border-right: 1px solid #dfe5e0;
+  overflow: hidden;
+}
+.appFrame > main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: var(--space);
+  gap: var(--space);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.appFrame .workspace {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space);
+  margin: 0;
+}
+.appFrame .left,
+.appFrame .right {
+  min-height: 0;
+}
+.appFrame .editor textarea {
+  min-height: 0;
+}
+.appFrame .result {
+  min-height: 0;
+}
+.appFrame :is(.panelHeading, .sidebarHeading, .materialsHeading) {
+  display: flex;
+  align-items: center;
+  flex: 0 0 36px;
+  padding: 0 var(--inset);
+  background: #f8faf9;
+  border-bottom: 1px solid var(--line);
+}
+.appFrame :is(.panelHeading h2, .sidebarHeading h2, .materialsHeading strong) {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#project-materials-slot {
+  flex: 0 0 156px;
+  min-height: 0;
+}
+.materialsBoard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.materialsHeading {
+  display: flex;
+  align-items: center;
+  flex: 0 0 36px;
+  gap: var(--inset);
+  padding: 0 var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+.materialsHeading > div:first-child {
+  display: flex;
+  min-width: 180px;
+  align-items: baseline;
+  gap: 8px;
+}
+.materialsHeading strong {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.materialsHeading small,
+.materialsHint {
+  color: #68766e;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.materialsHint {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.materialsHeading .outline {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+.materialsFilter {
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #6c7a70;
+}
+.materialsFilter input {
+  margin: 0;
+  accent-color: #347751;
+}
+.materialsClose {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 18px;
+  color: #75847b;
+}
+.materialsClose:hover {
+  background: #e9eeea;
+  color: #26382e;
+}
+.materialsColumns {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(155px, 19%) minmax(165px, 20%);
+}
+.materialGroup {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding: 8px 12px;
+  gap: 4px;
+  border-right: 1px solid var(--line);
+}
+.materialGroup:last-child {
+  border-right: 0;
+}
+.materialGroupTitle {
+  flex: 0 0 18px;
+  color: #34483d;
+  font-size: 12px;
+  font-weight: 600;
+}
+.materialGroupTitle small {
+  color: #8a958d;
+  font-size: 11px;
+  font-weight: 400;
+}
+.materialItems {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  gap: 8px;
+  overflow: auto;
+}
+.materialItem {
+  display: flex;
+  flex: 0 0 78px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #fbfcfb;
+}
+.materialImage .materialItems {
+  align-items: flex-start;
+}
+.materialImage .materialItem {
+  flex-basis: 76px;
+}
+.materialPreview {
+  display: block;
+  width: 100%;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eff2ef;
+}
+.materialVideo .materialItem {
+  flex-basis: 112px;
+}
+.materialVideo .materialPreview {
+  height: 54px;
+}
+.materialCaption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: #58665c;
+  font-size: 11px;
+}
+.materialCaption span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.materialCaption i {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #419365;
+}
+.audioMaterial {
+  display: flex;
+  min-width: 0;
+}
+.audioMaterial > span {
+  display: none;
+}
+.audioMaterial audio {
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+}
+.materialAudio .materialItems {
+  flex-direction: column;
+  gap: 2px;
+}
+.materialAudio .materialItem {
+  flex: 0 0 40px;
+  flex-direction: column-reverse;
+  gap: 0;
+  padding: 0;
+  border: 0;
+}
+.materialAudio .materialCaption {
+  height: 16px;
+  padding: 0 6px;
+}
+.emptyMaterialGroup {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  background: #fafbfa;
+  color: #75847b;
+  font-size: 12px;
+}
+.operationBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+.operationSettings {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.operationSettings > strong {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.operationBar .profiles {
+  gap: 6px;
+}
+.operationBar .profiles button {
+  min-width: 108px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+  gap: 4px;
+}
+.operationBar .hint {
+  white-space: nowrap;
+  font-size: 11px;
+}
+.operationBar .duration {
+  margin-left: auto;
+  font-size: 12px;
+}
+.operationBar .duration input {
+  width: 54px;
+  padding: 5px 2px 5px 7px;
+}
+.operationAction {
+  display: flex;
+  flex: none;
+  width: 184px;
+  flex-direction: column;
+  gap: 4px;
+}
+.operationAction .primary {
+  height: 32px;
+  width: 100%;
+  padding: 0 12px;
+  font-size: 12px;
+  gap: 8px;
+  border-radius: 4px;
+}
+.operationAction .activity {
+  width: 100%;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+.operationAction .activity .row {
+  gap: 5px;
+}
+.operationAction .activity progress {
+  margin: 5px 0;
+  height: 5px;
+}
+.chapterNavigator,
+.resourceNavigator {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  color: #34443a;
+}
+.sidebarHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.sidebarHeading h2 {
+  font-size: 13px;
+  font-weight: 650;
+}
+.sidebarHeading button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 19px;
+}
+.chapterTools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.chapterTools button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 4px;
+  color: #68776d;
+}
+.chapterTools button:enabled:hover {
+  background: #e9efea;
+  color: #245f45;
+}
+.chapterTools button:disabled {
+  opacity: 0.45;
+}
+.chapterTools svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chapterTree,
+.resourceList {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 4px;
+}
+.chapterHeading {
+  position: relative;
+}
+.projectTreeRoot {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.projectTreeRoot button {
+  padding: 4px;
+  gap: 5px;
+  color: inherit;
+}
+.projectTreeName {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  font-weight: 600;
+}
+.projectTreeName span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chapterTree {
+  flex: 1 0 auto;
+  padding: 0 4px 8px 20px;
+}
+.chapterSaveState {
+  margin-top: auto;
+}
+.chapterTreeGroup {
+  margin-bottom: 2px;
+}
+.chapterTreeRow,
+.sectionTreeRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 28px;
+  border-radius: 5px;
+}
+.chapterTreeRow[draggable="true"],
+.sectionTreeRow[draggable="true"],
+.chapterTreeRow .treeName[draggable="true"],
+.sectionTreeRow .treeName[draggable="true"] {
+  cursor: grab;
+}
+.chapterTreeRow[draggable="true"]:active,
+.sectionTreeRow[draggable="true"]:active,
+.chapterTreeRow .treeName[draggable="true"]:active,
+.sectionTreeRow .treeName[draggable="true"]:active {
+  cursor: grabbing;
+}
+.chapterTreeRow.selected {
+  color: #285d47;
+}
+.chapterTreeRow:hover,
+.sectionTreeRow:hover {
+  background: #eff3ef;
+}
+.chapterTreeRow.dropOver,
+.sectionTreeRow.dropOver,
+.rootSections.dropOver,
+.projectTreeRoot.dropOver {
+  outline: 1px dashed #3b8965;
+  outline-offset: -2px;
+  background: #e4efe6;
+}
+.chapterTreeRow.dropOver .treeName,
+.sectionTreeRow.dropOver .treeName {
+  font-weight: 600;
+  color: #205a3e;
+}
+.chapterTreeRow button,
+.sectionTreeRow button {
+  height: 27px;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+.treeChevron {
+  width: 20px;
+  flex: 0 0 20px;
+  color: #7e8a82;
+  font-size: 12px;
+}
+.treeName {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+.chapterTreeRow .treeName {
+  font-weight: 600;
+}
+.sectionTree {
+  margin-left: 14px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+.categoryChildren {
+  margin-left: 14px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+.sectionTreeRow.active {
+  background: #e4efe6;
+  color: #205a3e;
+}
+.sectionTreeRow.active .treeName {
+  font-weight: 600;
+}
+.inlineCreateRow {
+  gap: 5px;
+  padding: 2px 5px;
+  background: #f3f7f3;
+}
+.inlineCreateRow input {
+  min-width: 0;
+  flex: 1;
+  height: 23px;
+  padding: 2px 5px;
+  border: 1px solid #8db39e;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.inlineCreateRow input:focus {
+  border-color: #3b8965;
+  box-shadow: 0 0 0 1px #3b896555;
+}
+.sectionLeading {
+  width: 20px;
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sectionDot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border: 1px solid #89968d;
+  border-radius: 50%;
+}
+.sectionTreeRow.active .sectionDot {
+  border-color: #39815b;
+  background: #39815b;
+}
+.chapterSaveState {
+  padding: 9px 13px;
+  border-top: 1px solid #e7ebe7;
+  color: #87928b;
+  font-size: 11px;
+}
+.sidebarEmpty {
+  padding: 12px;
+  color: #849087;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.emptyChapterAction {
+  align-self: flex-start;
+  margin: 0 12px;
+  padding: 7px 10px;
+  border: 1px solid #dce5de;
+  background: #fff;
+  color: #2d6a4e;
+  font-size: 12px;
+}
+.resourceHint {
+  padding: 12px 14px;
+  color: #7b8980;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.resourceItem {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 7px 8px;
+  text-align: left;
+}
+.resourceType {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  border-radius: 6px;
+  background: #edf2ed;
+  color: #51715e;
+  font-size: 15px;
+}
+.resourceText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+.resourceText strong,
+.resourceText small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resourceText strong {
+  font-size: 11px;
+  font-weight: 550;
+  color: #48574d;
+}
+.resourceText small {
+  font-size: 10px;
+  color: #89948c;
+}
+.resourceItem i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #4c956c;
+}
+.resourceManage {
+  margin: 8px 12px 12px;
+  border: 1px solid #dce5de;
+  background: #fff;
+  font-size: 12px;
+}
+.storyLine,
+.storyLine > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.storyLine {
+  padding: 0 0 13px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.storyLine label {
+  font-weight: 600;
+}
+.storyLine select {
+  border: 1px solid var(--line);
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  width: clamp(145px, 17vw, 300px);
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.storyLine > div > button {
+  padding: 6px 7px;
+}
+.storyLine > small {
+  margin-left: auto;
+}
+.storyLine > div > button:last-child {
+  color: var(--green);
+  font-weight: 600;
+}
+.storyDialog {
+  width: 360px;
+  max-width: 92vw;
+  padding: 23px;
+  border: none;
+  border-radius: 14px;
+  color: inherit;
+  box-shadow: 0 12px 55px #18332a33;
+}
+.storyDialog::backdrop {
+  background: #172d264f;
+}
+.storyDialog input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin: 16px 0;
+}
+.storyDialog p {
+  overflow-wrap: anywhere;
+}
+.storyDialog .row:last-child {
+  margin-top: 12px;
+}
+.storyDialog .primary {
+  padding: 8px 24px;
+  font-size: 14px;
+}
+
+.appFrame.menuHidden > .sidePanel,
+#project-materials-slot[hidden] {
+  display: none;
+}
+.panelSwitches button {
+  width: 28px;
+  color: #52645a;
+}
+.panelSwitches button:hover {
+  color: var(--green);
+  background: #edf4ef;
+}
+.panelSwitches svg {
+  width: 16px;
+  height: 16px;
+}
+
+.appFrame > main > .projectBar {
+  margin: 0;
+  gap: 8px;
+}
+.appFrame > main > .projectBar:empty {
+  display: none;
+}
+.sectionTabs {
+  display: flex;
+  flex: 0 0 34px;
+  overflow-x: auto;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+.sectionTab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-right: 5px;
+  border-top: 2px solid transparent;
+  border-right: 1px solid var(--line);
+  cursor: grab;
+}
+.sectionTab:active {
+  cursor: grabbing;
+}
+.sectionTab[data-active="true"] {
+  background: white;
+  border-top-color: var(--green);
+}
+.sectionTab button[role="tab"] {
+  height: 100%;
+  padding: 0 10px;
+  max-width: 220px;
+}
+.sectionTab[data-active="true"] button[role="tab"] {
+  font-weight: 600;
+  color: var(--green);
+}
+.sectionTab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sectionTab[data-preview] span {
+  font-style: italic;
+  color: #6b7a70;
+}
+.sectionTab button:last-child {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 16px;
+}
+.appFrame .noSection :is(.workspace, .operationBar),
+.operationBar[hidden] {
+  display: none;
+}
+.sectionWelcome {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.appFrame > main > [role="alert"] {
+  margin: 0;
+  max-height: 15vh;
+  overflow: auto;
+}
+.appFrame .workspace > section {
+  gap: var(--space);
+  min-height: 0;
+  overflow: auto;
+}
+.appFrame .workspace h2 {
+  gap: 6px;
+}
+.appFrame .workspace h2 svg {
+  width: 16px;
+  height: 16px;
+}
+.appFrame .workspace .card {
+  border-radius: 6px;
+  box-shadow: none;
+  padding: var(--space) var(--inset);
+  gap: var(--space);
+}
+.appFrame .sourceCard {
+  flex: 1 1 0;
+  min-height: 136px;
+}
+.appFrame .workspace .card:is(.sourceCard, .result) {
+  padding: 0;
+  overflow: hidden;
+}
+.appFrame .workspace .panelHeading {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding-right: 4px;
+}
+.panelHeading small {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appFrame .workspace .result > :is(.empty, .output) {
+  margin: 0 var(--inset) var(--space);
+}
+.appFrame .left .result {
+  min-height: 136px;
+}
+.appFrame .result .output {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.appFrame .workspace .row button {
+  height: 28px;
+  padding: 0 8px;
+  gap: 4px;
+  font-size: 12px;
+}
+.appFrame .workspace .tabs {
+  padding: 0;
+  gap: 0;
+  background: none;
+}
+.appFrame .workspace .tabs button {
+  height: 35px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+}
+.appFrame .workspace .tabs button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: white;
+}
+.appFrame .workspace .editor textarea {
+  padding: 0 var(--inset);
+}
+.appFrame .workspace :is(textarea, .output, .empty) {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.appFrame .workspace .options {
+  margin: 0 var(--inset);
+  padding: 6px 0;
+}
+.options label:has(input:disabled) {
+  opacity: 0.6;
+}
+.appFrame .workspace :is(small, h2 span) {
+  font-size: 12px;
+}
+.appFrame .workspace h3 b {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.materialsFilter {
+  font-size: 11px;
+  gap: 4px;
+}
+.materialsHeading .outline {
+  height: 26px;
+  padding: 0 8px;
+}
+.operationAction kbd {
+  position: static;
+  font-size: 11px;
+  padding: 1px 4px;
+}
+.operationBar .profiles {
+  gap: 4px;
+}
+.operationBar .duration {
+  gap: 4px;
+}
+.operationBar .duration input {
+  height: 30px;
+}
+@container (max-width:940px) {
+  .operationBar .hint,
+  .materialsHint {
+    display: none;
+  }
+  .materialsHeading > div:first-child {
+    margin-right: auto;
+  }
+  .operationAction {
+    width: 144px;
+  }
+  .operationAction kbd {
+    display: none;
+  }
+}
+@container (max-width:720px) {
+  .operationBar,
+  .operationSettings,
+  .materialsHeading {
+    gap: 8px;
+  }
+  .operationSettings > strong,
+  .duration svg,
+  .materialsHeading small {
+    display: none;
+  }
+  .operationBar .profiles button {
+    min-width: 0;
+    padding: 0 6px;
+  }
+  .operationAction {
+    width: 120px;
+  }
+  .appFrame .workspace .card {
+    padding: 8px;
+  }
+  .appFrame .workspace .row button {
+    padding: 0 4px;
+  }
+  .materialsHeading > div:first-child {
+    min-width: 0;
+  }
+  .operationAction .activity {
+    position: absolute;
+    bottom: 52px;
+    right: 8px;
+    width: 240px;
+  }
+  .operationBar {
+    position: relative;
+  }
+}
+.treeInlineInput {
+  flex: 1;
+  min-width: 0;
+  height: 23px;
+  padding: 2px 5px;
+  border: 1px solid #8db39e;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.treeInlineInput:focus {
+  border-color: #3b8965;
+  box-shadow: 0 0 0 1px #3b896555;
+}
+.treeContextMenu {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  min-width: 210px;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px;
+  border: 1px solid #d5ddd6;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 8px 24px #1c302622;
+  color: #34443a;
+}
+.treeContextMenu button[role="menuitem"] {
+  display: flex;
+  width: 100%;
+  height: 29px;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  color: #34443a;
+  text-align: left;
+  font-size: 12px;
+}
+.treeContextMenu button[role="menuitem"]:enabled:hover {
+  background: #edf4ef;
+  color: #235d43;
+}
+.treeContextMenu button[role="menuitem"]:disabled {
+  color: #a4ada6;
+}
+.treeContextMenu kbd {
+  margin-left: auto;
+  color: #849087;
+  font:
+    11px "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+}
+.treeMenuDivider {
+  height: 1px;
+  margin: 3px 4px;
+  background: #e9ede9;
+}
+/* 同级插入位置。分类的后方标线放在整个子树的下方。 */
+.chapterTreeRow,
+.sectionTreeRow,
+.chapterTreeGroup {
+  position: relative;
+}
+.chapterTreeRow[data-insert-before="true"]::before,
+.sectionTreeRow[data-insert-before="true"]::before,
+.chapterTreeGroup[data-insert-after="true"]::after,
+.sectionTreeRow[data-insert-after="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #39815b;
+  z-index: 1;
+  pointer-events: none;
+}
+.chapterTreeRow[data-insert-before="true"]::before,
+.sectionTreeRow[data-insert-before="true"]::before {
+  top: 0;
+}
+.chapterTreeGroup[data-insert-after="true"]::after,
+.sectionTreeRow[data-insert-after="true"]::after {
+  bottom: 0;
+}
+
+.projectTreeName[aria-pressed="true"] {
+  background: #edf4ef;
+  color: var(--green);
+  border-radius: 4px;
+}

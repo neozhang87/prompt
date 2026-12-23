@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "education.vocabulary@1",
+  "name": "词汇微课",
+  "defaults": {
+    "video.aspectRatio": "9:16",
+    "camera.shotScale": "中景",
+    "camera.cameraSupport": "固定三脚架",
+    "editing.movementStrategy": "固定为主",
+    "editing.editingRhythm": "舒缓",
+    "lighting.lightSoftness": "柔光",
+    "performance.motionComplexity": "简单",
+    "audio.dialogueLanguage": "英文",
+    "audio.audioPriority": "对白优先",
+    "audio.speakingRate": "慢速",
+    "screenText.subtitles": "禁止",
+    "screenText.visibleText": "仅允许指定文字"
+  },
+  "businessFields": [
+    {
+      "id": "learningGoal",
+      "label": "教学目标",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "wordLevel",
+      "label": "词汇难度",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "meaningLock",
+      "label": "核心义项锁定",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "teachingMode",
+      "label": "教学模式",
+      "type": "textarea",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "waitingTime",
+      "label": "答题等待时长",
+      "type": "number",
+      "default": "",
+      "constraint": "default"
+    },
+    {
+      "id": "answerUniqueness",
+      "label": "答案唯一性",
+      "type": "boolean",
+      "default": "true",
+      "constraint": "locked"
+    },
+    {
+      "id": "noEarlyReveal",
+      "label": "禁止提前揭晓",
+      "type": "boolean",
+      "default": "true",
+      "constraint": "locked"
+    }
+  ]
+}

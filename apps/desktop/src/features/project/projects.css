@@ -1,0 +1,81 @@
+.projectBar {display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.projectBar>label {font-weight:600}
+.projectBar select,.projectDialog input:not([type=checkbox]),.projectDialog textarea {font:inherit;color:inherit;border:1px solid #d3ded6;border-radius:8px;padding:9px 12px;background:white}
+.projectBar select {width:clamp(160px,21vw,340px);font-weight:400}
+.projectBar>small {margin-left:auto}
+.projectDialog {width:min(900px,94vw);max-height:94vh;border:none;border-radius:18px;box-shadow:0 24px 90px #10231f30;padding:23px 26px;color:#20352c}
+.projectDialog::backdrop {background:#102b2359}
+.projectDialog h2 {font-size:19px}
+.projectName {margin:18px 0;gap:15px}
+.projectName input {flex:1}
+.projectDialog .tabs {width:fit-content}
+.projectDialog .projectSettings {margin:16px 0}
+.projectSettings .row {height:37px;margin-bottom:8px}
+.library {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.projectDialog textarea {display:block;width:100%;min-height:180px;height:28vh;resize:vertical;line-height:1.7}
+.projectDialog textarea:focus {outline:2px solid #689885}
+.actions {border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.actions .primary {padding:9px 24px;font-size:14px}
+.importLine {margin-top:12px}
+.library {grid-template-columns:minmax(190px,32%) minmax(0,1fr)}
+.library aside {background:#f5f7f4;padding:6px;border-radius:10px;overflow:auto;max-height:46vh}
+.library aside button {width:100%;justify-content:flex-start;text-align:left;padding:11px}
+.library aside span {overflow:hidden;text-overflow:ellipsis;flex:1}
+.library aside button[aria-pressed=true] {background:#dceee2;color:#194f3b}
+.assetEdit {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.projectDialog .assetEdit textarea {height:100px;min-height:80px}
+.preview,.blank {background:#f2f5f1;color:#66786d;display:grid;place-items:center;height:clamp(110px,20vh,210px);border-radius:10px;overflow:hidden}
+.preview img,.preview video {display:block;width:100%;height:clamp(110px,20vh,210px);object-fit:contain}
+.preview audio {width:90%}
+.blank {margin-top:15px}
+.assetEdit input[type=checkbox] {accent-color:var(--green)}
+.resourceNavigator[data-file-drop=true] {outline:2px dashed #39815b;outline-offset:-3px;background:#e4efe6}
+.resourceCategory {padding:8px 8px 10px}
+.resourceCategory h3 {font-size:12px;gap:5px;margin:0 0 8px;font-weight:600}
+.resourceCategory h3 small {font-weight:400;color:#87928b}
+ .resourceGrid {display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+ .resourceTile {position:relative;width:fit-content;max-width:100%;min-width:0}
+.resourceTile[data-selected=true] .resourceThumbnail {outline:1px solid #39815b;outline-offset:1px}
+.resourceThumbnail {display:flex;width:fit-content;max-width:100%;padding:0;overflow:hidden;border-radius:4px;background:transparent;position:relative;cursor:grab}
+.resourceThumbnail img,.resourceThumbnail video {display:block;width:auto;height:auto;max-width:100%;max-height:96px;object-fit:contain;border-radius:4px}
+.resourceFallback {display:grid;place-items:center;width:76px;height:76px;background:#eaf0eb;font-size:26px;color:#668676}
+.resourcePlay {position:absolute;left:5px;bottom:4px;background:#253d31aa;color:white;border-radius:3px;padding:1px 4px;font-size:10px}
+.resourceTileName {display:block;width:0;min-width:100%;text-align:center;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#48574d}
+.materialsBoard[data-resource-drop=true] {outline:2px dashed #39815b;outline-offset:-3px}
+.materialItem {position:relative}
+.materialRemove {position:absolute;z-index:2;top:5px;right:5px;width:18px;height:18px;padding:0;display:grid;place-items:center;border-radius:3px;background:#fffffff0;font-size:13px;color:#47675a}
+.materialAudio .materialCaption {padding-right:22px}
+.danger {color:#9a4536}
+.suggest {margin-top:12px;padding:14px;background:#f1f6f1;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 新建项目的模板目录与保存区共用现有项目弹窗的颜色和控件。 */
+.createProjectDialog{width:min(1120px,94vw);max-height:92vh;padding:0;border-radius:10px;overflow:auto}
+.createProjectDialog> .row:first-child{height:52px;padding:0 22px;border-bottom:1px solid var(--line)}
+.templateChooser{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);min-height:360px;max-height:calc(92vh - 190px);overflow:hidden}
+.templateCatalog{padding:20px;min-width:0;overflow:auto;background:#fafbf9}
+.templateCatalog h3,.templateDetail h3{margin:0 0 14px;font-weight:600;font-size:14px}
+.templateGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.templateGrid .templateCard{position:relative;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:12px;text-align:left;border:1px solid var(--line);border-radius:6px;background:white;white-space:normal}
+.templateGrid .templateCard:hover{background:#f2f7f3}
+.templateGrid .templateCard[aria-pressed=true]{border-color:#48846b;background:#eaf3ed;box-shadow:inset 0 0 0 1px #48846b}
+.templateCardIcon{display:grid;place-items:center;width:36px;height:36px;background:#e0eee6;color:#285c48;border-radius:6px}
+.templateCardIcon svg{width:21px;height:21px}
+.templateCard strong{font-weight:600;font-size:13px}
+.templateCard small{font-size:11px;color:#63766c;line-height:1.4}
+.templateDetail{padding:20px;border-left:1px solid var(--line);overflow:auto}
+.templatePreview{height:134px;display:grid;place-items:center;border:1px solid #d4e3d9;border-radius:6px;background:linear-gradient(145deg,#eff5ef,#dcece1);color:#326c54;margin-bottom:18px}
+.templatePreview svg{width:62px;height:62px;stroke-width:1.2}
+.templateDetail p{font-size:13px;line-height:1.65;margin:0 0 12px}
+.templateUse{display:block;color:#60776b;font-size:12px}
+.templateSettings{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:12px}
+.templateSettings summary{cursor:pointer}
+.createProjectDialog .templateSettings textarea{min-height:100px;height:120px;margin-top:8px}
+.templateFooter{display:grid;grid-template-columns:minmax(160px,1fr) minmax(220px,1.5fr) auto;align-items:end;gap:8px 14px;padding:18px 22px 20px;border-top:1px solid var(--line);background:#fff}
+.templateName,.templateLocation{display:flex;flex-direction:column;gap:7px;align-items:stretch;min-width:0;font-size:12px}
+.templateLocationInput{display:flex;gap:6px;min-width:0}
+.templateLocationInput input{flex:1;min-width:0}
+.templateFooter>.primary{height:38px;white-space:nowrap}
+.templatePath{grid-column:1/-1;overflow-wrap:anywhere;color:#66786d}
+.createProjectDialog>[role=alert]{margin:0 22px 12px}
+@media(max-width:850px){.templateGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.templateChooser{grid-template-columns:1fr;max-height:50vh;overflow:auto}.templateDetail{border-left:0;border-top:1px solid var(--line)}.templatePreview{display:none}.templateFooter{grid-template-columns:1fr}.templatePath{grid-column:1}}

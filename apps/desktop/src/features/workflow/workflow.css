@@ -1,0 +1,100 @@
+.workflowSelect{display:flex;align-items:center;gap:8px;font-size:12px;flex-wrap:wrap}
+.workflowSelect select,.workflowNode{font:inherit;font-size:12px;max-width:180px;padding:3px 6px;border:1px solid #d4ded7;border-radius:4px;background:var(--panel,#fff);color:inherit}
+.workflowRules{position:relative;flex:none}
+.workflowPopover{position:fixed;inset:0;margin:auto;max-height:80vh;overflow:auto;width:min(460px,80vw);padding:12px;background:var(--panel,#fff);border:1px solid #d4ded7;border-radius:5px;box-shadow:0 4px 15px #0002;font-size:12px;white-space:normal}
+.workflowPopover ul{padding-left:17px;margin:6px 0 10px}
+.workflowPopover li{margin:4px 0;line-height:1.5}
+.workflowPopover li[data-severity=warning]{color:#986019}
+
+.workflowClose{float:right}
+.workflowPopover::backdrop{background:#12251d38}
+
+.activeWorkflowRules li small{display:block;color:#65776b;margin-top:3px}
+.activeWorkflowRules li div{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.ruleSidebarList{padding:8px;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ruleSidebarList>select,.ruleForm :is(input:not([type=checkbox]),select){border:1px solid var(--line);border-radius:4px;background:#fff;color:inherit;font:inherit;padding:7px 9px;min-width:0}
+.ruleListItem{display:flex;justify-content:flex-start;text-align:left;gap:8px;padding:8px;white-space:normal;border:1px solid transparent;border-radius:4px}
+.ruleListItem[aria-pressed=true]{background:#e5efe7;border-color:#91b29e}
+.ruleListIcon{color:#3b765b;flex:none}
+.ruleListItem>span:last-child{min-width:0;display:flex;flex-direction:column;gap:4px}
+.ruleListItem strong{overflow-wrap:anywhere;font-size:12px;font-weight:600}
+.ruleListItem small,.ruleEmpty,.ruleForm>small{color:#718178;font-size:12px}
+.ruleEmpty{padding:10px 12px}
+.appFrame .ruleWorkspace{display:flex;flex-direction:column;flex:1;min-height:0;padding:0;overflow:hidden}
+.ruleWorkspace .panelHeading{justify-content:flex-start}
+.ruleWorkspace .panelHeading h2{margin-right:auto}
+.ruleForm{display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;padding:16px;overflow:auto}
+.ruleForm>label,.ruleFormGrid>label{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.ruleFormGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ruleSwitches{display:flex;gap:18px;flex-wrap:wrap}
+.ruleSwitches label{display:flex;gap:6px;align-items:center;font-size:12px}
+.ruleForm .markdownEditor{flex:1;min-height:180px;border:1px solid var(--line);border-radius:4px;padding:8px}
+.ruleForm .ruleInstructionsLabel{font-weight:600}
+.ruleForm>label textarea{min-height:80px;max-height:160px;border:1px solid var(--line);border-radius:4px;padding:8px;resize:vertical;font:inherit}
+.activeWorkflowRules pre{white-space:pre-wrap;background:#f4f7f4;padding:6px;border-radius:4px;overflow-wrap:anywhere}
+
+/* 规则卡片在工作区内统一浏览和启停，窄窗口自动退为单列。 */
+.ruleCategoryList{gap:3px}
+.ruleCategoryItem{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:8px 10px;border-radius:4px;font-size:12px}
+.ruleCategoryItem[aria-pressed=true]{background:#e3eee6;color:#245f49;font-weight:600}
+.ruleCategoryItem small{color:#748579;font-size:11px}
+.ruleBoard{display:flex;flex:1;min-height:0;min-width:0;flex-direction:column;gap:var(--space)}
+.ruleBoardToolbar{display:flex;align-items:center;gap:10px;min-height:40px;flex-wrap:wrap;padding:0 4px}
+.ruleBoardToolbar h2{margin:0;font-size:14px}
+.ruleBoardToolbar small,.ruleBoardSectionTitle small{color:#76877d;font-size:11px}
+.ruleBoardToolbar input{margin-left:auto;width:180px;min-width:100px;height:30px;border:1px solid var(--line);border-radius:4px;padding:5px 8px;background:#fff;font-size:12px}
+.ruleBoardToolbar button,.ruleBoardSectionTitle button{font-size:12px;padding:5px 10px;border-radius:5px}
+.ruleBoardScroll{min-height:0;overflow:auto;display:flex;flex:1;flex-direction:column;gap:20px;padding:0 4px 12px;scrollbar-width:thin}
+.ruleBoardSectionTitle{display:flex;align-items:center;gap:10px;min-height:32px;margin-bottom:8px}
+.ruleBoardSectionTitle h3{margin:0;font-size:13px;font-weight:600}
+.ruleBoardSectionTitle button{margin-left:auto}
+.ruleBoardEmpty{padding:18px;border:1px dashed #d9e4dc;border-radius:7px;text-align:center;color:#75857a;font-size:12px;background:#fafcfb}
+.ruleCardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ruleCard{display:flex;flex-direction:column;min-width:0;gap:8px;padding:12px 14px 8px;background:#fff;border:1px solid #dce4de;border-radius:9px}
+.ruleCard[data-baseline=true][data-enabled=true]{border-color:#9bd8b5}
+.ruleCard[data-enabled=false]{background:#f9faf9}
+.ruleCard>header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:transparent;padding:0;min-height:0;position:static;border:0;height:auto}
+.ruleCard>header strong{font-size:13px;font-weight:600;overflow-wrap:anywhere;line-height:1.45}
+.ruleCardSwitch{flex:none;position:relative;width:34px;height:18px;min-height:0;padding:0;border:0;border-radius:12px;background:#cbd5ce;cursor:pointer;transition:background .15s}
+.ruleCardSwitch[aria-checked=true]{background:#29865a}
+.ruleCardSwitch span{position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s}
+.ruleCardSwitch[aria-checked=true] span{transform:translateX(16px)}
+.ruleCardSwitch:focus-visible{outline:2px solid #7aac92;outline-offset:2px}
+.ruleCardTags{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.ruleCardTags span{font-size:10px;line-height:1.4;border:1px solid #e0e7e1;background:#f4f6f4;color:#586a60;border-radius:4px;padding:3px 5px}
+.ruleCardTags [data-engine=code]{background:#eef5ff;border-color:#d3e4fb;color:#3672bc}
+.ruleCardTags [data-engine=semantic]{background:#f5eefb;border-color:#e5d3fa;color:#8557a9}
+.ruleCardTags [data-engine=mixed]{background:#eef6f1;border-color:#d1e6d8;color:#397a57}
+.ruleCard p{margin:0;font-size:12px;line-height:1.6;color:#4c6054;white-space:pre-wrap;overflow-wrap:anywhere}
+.ruleCardTemplate{padding:6px 8px;background:#f4f7f5;border-radius:4px;max-height:96px;overflow:auto}
+.ruleCard>footer{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid #edf0ed;min-height:30px;background:transparent}
+.ruleCard>footer small{color:#829087;font-size:10px;flex:1;min-width:0;overflow-wrap:anywhere}
+.ruleCard>footer button{font-size:11px;color:#327a53;padding:3px 3px;background:transparent}
+.ruleCard>footer button.danger{color:#bd5a51}
+.ruleDialogOverlay{position:fixed;inset:0;background:#102b1f40;z-index:1100}
+.ruleEditDialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(660px,94vw);max-height:86vh;display:flex;flex-direction:column;background:white;border:1px solid #dce4de;border-radius:9px;box-shadow:0 16px 56px #152d2330;color:#263c30;z-index:1101;overflow:hidden}
+.ruleEditDialog>header,.ruleEditDialog>footer{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;flex:none;background:#f8faf9;border:0;height:auto;position:static}
+.ruleEditDialog>header{border-bottom:1px solid var(--line)}
+.ruleEditDialog>header h2{font-size:15px;margin:0}
+.ruleEditDialog>footer{justify-content:flex-end;gap:8px;border-top:1px solid var(--line)}
+.ruleEditDialog .ruleForm{min-height:0;overflow:auto;flex:1}
+.ruleEditDialog:not(.ruleDeleteDialog){width:min(448px,94vw);border-radius:14px}
+.ruleEditDialog:not(.ruleDeleteDialog)>header{background:#fff;padding:14px 16px;border-bottom-color:#eef1ee}
+.ruleEditDialog>header button{font-size:18px;color:#85938b;padding:0 4px}
+.ruleEditDialog>footer{padding:12px 16px;border-top:0;background:#f5f7f6}
+.ruleEditDialog>footer button{border-radius:8px;font-size:12px;padding:7px 12px}
+.ruleEditDialog .ruleForm{gap:12px;padding:16px}
+.ruleEditDialog .ruleForm label{font-size:12px;color:#64746a;font-weight:400}
+.ruleEditDialog .ruleFormGrid{gap:12px}
+.ruleEditDialog .ruleForm :is(input:not([type=checkbox]),select,textarea){width:100%;border:1px solid #dce3de;background:white;color:#293d31;border-radius:8px;padding:6px 10px;font-size:12px;box-sizing:border-box}
+.ruleEditDialog .ruleForm :is(input:not([type=checkbox]),select){height:30px}
+.ruleEditDialog .ruleForm :is(input,textarea):read-only{background:#fafbf9}
+.ruleEditDialog .ruleInstructionsLabel textarea{min-height:46px;height:auto;max-height:180px;line-height:1.6;resize:vertical}
+.ruleEditAdvanced{font-size:11px;color:#6c8073}
+.ruleEditAdvanced summary{cursor:pointer;line-height:1.6}
+.ruleEditAdvanced[open]>summary{margin-bottom:8px}
+.ruleEditAdvanced>label{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.ruleEditAdvanced .ruleSwitches{margin-bottom:10px}
+.ruleDeleteDialog{max-width:380px}
+.ruleDeleteDialog>p{padding:16px;margin:0}
+@container (max-width:680px){.ruleCardGrid{grid-template-columns:minmax(0,1fr)}}
