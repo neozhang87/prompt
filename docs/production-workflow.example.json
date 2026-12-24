@@ -79,10 +79,7 @@
   "clips": [
     {
       "id": "C1",
-      "storyRangeMs": [
-        0,
-        6500
-      ],
+      "storyRangeMs": [0, 6500],
       "start": "小猫拨淡蓝毛线球",
       "beats": [
         {
@@ -126,20 +123,11 @@
       "continuity": {
         "mode": "reset"
       },
-      "bindings": [
-        "meadow",
-        "bobo",
-        "coco",
-        "voiceB",
-        "voiceC"
-      ]
+      "bindings": ["meadow", "bobo", "coco", "voiceB", "voiceC"]
     },
     {
       "id": "L1",
-      "storyRangeMs": [
-        6500,
-        12000
-      ],
+      "storyRangeMs": [6500, 12000],
       "start": "空白绿板，Bobo 垂手",
       "beats": [
         {
@@ -162,19 +150,11 @@
       "continuity": {
         "mode": "reset"
       },
-      "bindings": [
-        "classroom",
-        "bobo",
-        "magic",
-        "voiceB"
-      ]
+      "bindings": ["classroom", "bobo", "magic", "voiceB"]
     },
     {
       "id": "L2",
-      "storyRangeMs": [
-        12000,
-        20000
-      ],
+      "storyRangeMs": [12000, 20000],
       "start": "板上平面猫，Bobo 闭嘴垂手",
       "beats": [
         {
@@ -203,18 +183,11 @@
         "mode": "continue",
         "fromClipId": "L1"
       },
-      "bindings": [
-        "classroom",
-        "bobo",
-        "voiceB"
-      ]
+      "bindings": ["classroom", "bobo", "voiceB"]
     },
     {
       "id": "P1",
-      "storyRangeMs": [
-        20000,
-        25300
-      ],
+      "storyRangeMs": [20000, 25300],
       "start": "双槽空，Bobo 平视",
       "beats": [
         {
@@ -249,32 +222,18 @@
       "continuity": {
         "mode": "reset"
       },
-      "bindings": [
-        "desk",
-        "cards",
-        "bobo",
-        "voiceB"
-      ],
+      "bindings": ["desk", "cards", "bobo", "voiceB"],
       "practice": {
-        "options": [
-          "猫",
-          "狗"
-        ],
+        "options": ["猫", "狗"],
         "correctSide": "left",
-        "waitMs": [
-          2800,
-          4500
-        ],
+        "waitMs": [2800, 4500],
         "revealMs": 4500,
         "neutralDuringWait": true
       }
     },
     {
       "id": "P2",
-      "storyRangeMs": [
-        25300,
-        34500
-      ],
+      "storyRangeMs": [25300, 34500],
       "start": "左猫金边，右狗，Bobo 指左闭嘴",
       "beats": [
         {
@@ -322,21 +281,11 @@
         "mode": "continue",
         "fromClipId": "P1"
       },
-      "bindings": [
-        "desk",
-        "bobo",
-        "voiceB"
-      ],
+      "bindings": ["desk", "bobo", "voiceB"],
       "practice": {
-        "options": [
-          "cap",
-          "cat"
-        ],
+        "options": ["cap", "cat"],
         "correctSide": "right",
-        "waitMs": [
-          2700,
-          4500
-        ],
+        "waitMs": [2700, 4500],
         "revealMs": 4500,
         "neutralDuringWait": true
       }
@@ -347,61 +296,25 @@
     "source": "cat/cat-h3.md",
     "batches": [
       {
-        "clips": [
-          "C1"
-        ],
+        "clips": ["C1"],
         "generateMs": 8000,
-        "keepMs": [
-          0,
-          6500
-        ],
-        "pictures": [
-          "meadow",
-          "bobo",
-          "coco"
-        ],
-        "audio": [
-          "voiceB",
-          "voiceC"
-        ]
+        "keepMs": [0, 6500],
+        "pictures": ["meadow", "bobo", "coco"],
+        "audio": ["voiceB", "voiceC"]
       },
       {
-        "clips": [
-          "L1",
-          "L2"
-        ],
+        "clips": ["L1", "L2"],
         "generateMs": 15000,
-        "keepMs": [
-          0,
-          13500
-        ],
-        "pictures": [
-          "classroom",
-          "bobo",
-          "magic"
-        ],
-        "audio": [
-          "voiceB"
-        ]
+        "keepMs": [0, 13500],
+        "pictures": ["classroom", "bobo", "magic"],
+        "audio": ["voiceB"]
       },
       {
-        "clips": [
-          "P1",
-          "P2"
-        ],
+        "clips": ["P1", "P2"],
         "generateMs": 15000,
-        "keepMs": [
-          0,
-          14500
-        ],
-        "pictures": [
-          "desk",
-          "cards",
-          "bobo"
-        ],
-        "audio": [
-          "voiceB"
-        ]
+        "keepMs": [0, 14500],
+        "pictures": ["desk", "cards", "bobo"],
+        "audio": ["voiceB"]
       }
     ]
   },
@@ -410,24 +323,11 @@
     "version": 1,
     "template": "education.vocabulary",
     "when": "clip.practice != null",
-    "triggers": [
-      "blur",
-      "preflight",
-      "beforeApply",
-      "review"
-    ],
-    "reads": [
-      "practice.waitMs",
-      "practice.revealMs",
-      "beats",
-      "cueEvents"
-    ],
+    "triggers": ["blur", "preflight", "beforeApply", "review"],
+    "reads": ["practice.waitMs", "practice.revealMs", "beats", "cueEvents"],
     "validator": "noAnswerCueDuringWait",
     "severity": "error",
-    "blocks": [
-      "finalize",
-      "applyConflictingEdit"
-    ],
+    "blocks": ["finalize", "applyConflictingEdit"],
     "location": "clip.beats",
     "message": "等待期间提前提示了答案",
     "suggestion": "将正确侧提示移到揭晓时刻",
@@ -437,38 +337,18 @@
   "agentExample": {
     "id": "continuity.reviewer",
     "version": 1,
-    "scope": [
-      "clip"
-    ],
-    "intents": [
-      "检查接镜",
-      "检查是否提前揭晓"
-    ],
-    "read": [
-      "clip",
-      "previous.adoptedEnd",
-      "previous.plannedEnd",
-      "scene",
-      "activeRules"
-    ],
+    "scope": ["clip"],
+    "intents": ["检查接镜", "检查是否提前揭晓"],
+    "read": ["clip", "previous.adoptedEnd", "previous.plannedEnd", "scene", "activeRules"],
     "write": [],
-    "tools": [
-      "compareStates",
-      "checkRules"
-    ],
-    "rules": [
-      "CONT.01",
-      "EDU.01"
-    ],
+    "tools": ["compareStates", "checkRules"],
+    "rules": ["CONT.01", "EDU.01"],
     "modelCapability": "text",
     "output": "issues",
     "timeoutMs": 30000,
     "maxInputTokens": 2400,
     "fallback": "仅返回确定性检查和待核项",
-    "tests": [
-      "earlyCue",
-      "noWrite"
-    ]
+    "tests": ["earlyCue", "noWrite"]
   },
   "testCases": [
     {
@@ -481,9 +361,7 @@
           "atMs": 4000
         }
       ],
-      "expected": [
-        "EDU.01"
-      ]
+      "expected": ["EDU.01"]
     },
     {
       "id": "onTimeCue",
@@ -501,25 +379,19 @@
       "id": "noWrite",
       "agent": "continuity.reviewer",
       "attempt": "replaceScene",
-      "expected": [
-        "deny"
-      ]
+      "expected": ["deny"]
     },
     {
       "id": "stale",
       "baseRevision": 5,
       "currentRevision": 6,
-      "expected": [
-        "WRITE.01"
-      ]
+      "expected": ["WRITE.01"]
     },
     {
       "id": "generic",
       "template": "film.short",
       "scene": "小猫跳上窗台，留下湿爪印。",
-      "excludedRules": [
-        "EDU.01"
-      ]
+      "excludedRules": ["EDU.01"]
     }
   ]
 }

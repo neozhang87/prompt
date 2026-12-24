@@ -62,7 +62,7 @@ export type GlobalSetting = { label: string; value: string; constraint: string; 
 /**
  * 顶层创作项目工程文档结构。
  */
-export type Project = { global_settings?: { [key: string]: GlobalSetting } | null; workflow_rules?: WorkflowRule[] | null; workflow_template?: string | null; id: string; revision: number; name: string; zh: string; en: string; overview?: string | null; scene?: string | null; assets: Asset[]; characters?: Character[]; acts?: Act[]; entry_order?: string[] | null; sections?: Section[]; active?: string }
+export type Project = { global_settings?: { [key: string]: GlobalSetting } | null; workflow_rules?: WorkflowRule[] | null; workflow_template?: string | null; id: string; revision: number; name: string; zh: string; en: string; overview?: string | null; story_stage?: string | null; scene?: string | null; assets: Asset[]; characters?: Character[]; acts?: Act[]; entry_order?: string[] | null; sections?: Section[]; active?: string }
 /**
  * 项目首页的只读摘要，不携带创作正文和素材详情。
  */

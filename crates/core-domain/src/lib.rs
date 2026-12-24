@@ -192,6 +192,9 @@ pub struct Project {
     /// 可选的项目概览说明。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub overview: Option<String>,
+    /// 故事工作台纯剧情阶段（阶段 1A/1B 等）的独立结构化元数据 JSON；与 overview 隔离，旧项目缺省为空。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub story_stage: Option<String>,
     /// 可选的项目级默认场景说明。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scene: Option<String>,

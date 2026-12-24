@@ -1,8 +1,16 @@
 {
   "schemaVersion": 1,
   "basicGroups": [
-    {"id":"output","name":"视频输出","fields":["video.aspectRatio","video.resolution","video.clipDuration","video.episodeDuration","video.outputLanguage"]},
-    {"id":"creative","name":"创作要求","fields":["business.tags","art.styleAnchor","business.requirements","business.prohibitions"]}
+    {
+      "id": "output",
+      "name": "项目设定",
+      "fields": ["business.idea", "business.episodeCount", "video.aspectRatio", "video.resolution", "video.clipDuration", "video.episodeDuration", "video.outputLanguage", "business.audience", "business.emotion"]
+    },
+    {
+      "id": "creative",
+      "name": "创作要求",
+      "fields": ["business.tags", "art.styleAnchor", "business.requirements", "business.prohibitions"]
+    }
   ],
   "groups": [
     {
@@ -16,16 +24,7 @@
           "default": "",
           "constraint": "default",
           "description": "16:9、9:16、1:1、4:3、3:2、2.35:1、自定义",
-          "options": [
-            "16:9",
-            "9:16",
-            "1:1",
-            "4:3",
-            "3:2",
-            "2.35:1",
-            "自定义",
-            "自动"
-          ]
+          "options": ["16:9", "9:16", "1:1", "4:3", "3:2", "2.35:1", "自定义", "自动"]
         },
         {
           "id": "resolution",
@@ -34,14 +33,7 @@
           "default": "",
           "constraint": "default",
           "description": "720P、1080P、2K、4K、自定义",
-          "options": [
-            "720P",
-            "1080P",
-            "2K",
-            "4K",
-            "自定义",
-            "自动"
-          ]
+          "options": ["720P", "1080P", "2K", "4K", "自定义", "自动"]
         },
         {
           "id": "frameRate",
@@ -94,12 +86,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "单镜头、多镜头、长镜头、自动",
-          "options": [
-            "单镜头",
-            "多镜头",
-            "长镜头",
-            "自动"
-          ]
+          "options": ["单镜头", "多镜头", "长镜头", "自动"]
         },
         {
           "id": "outputLanguage",
@@ -108,12 +95,7 @@
           "default": "双语",
           "constraint": "default",
           "description": "中文、英文、双语",
-          "options": [
-            "中文",
-            "英文",
-            "双语",
-            "自动"
-          ]
+          "options": ["中文", "英文", "双语", "自动"]
         }
       ]
     },
@@ -128,15 +110,7 @@
           "default": "",
           "constraint": "default",
           "description": "真人实拍、3D 动画、2D 动画、定格动画、动态漫画、混合媒介",
-          "options": [
-            "真人实拍",
-            "3D 动画",
-            "2D 动画",
-            "定格动画",
-            "动态漫画",
-            "混合媒介",
-            "自动"
-          ]
+          "options": ["真人实拍", "3D 动画", "2D 动画", "定格动画", "动态漫画", "混合媒介", "自动"]
         },
         {
           "id": "artStyle",
@@ -153,15 +127,7 @@
           "default": "",
           "constraint": "default",
           "description": "古代、现代、近未来、未来、架空、自定义",
-          "options": [
-            "古代",
-            "现代",
-            "近未来",
-            "未来",
-            "架空",
-            "自定义",
-            "自动"
-          ]
+          "options": ["古代", "现代", "近未来", "未来", "架空", "自定义", "自动"]
         },
         {
           "id": "detailLevel",
@@ -170,13 +136,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "简约、中等、精细、超精细",
-          "options": [
-            "简约",
-            "中等",
-            "精细",
-            "超精细",
-            "自动"
-          ]
+          "options": ["简约", "中等", "精细", "超精细", "自动"]
         },
         {
           "id": "realism",
@@ -185,12 +145,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "高度风格化、半写实、写实",
-          "options": [
-            "高度风格化",
-            "半写实",
-            "写实",
-            "自动"
-          ]
+          "options": ["高度风格化", "半写实", "写实", "自动"]
         },
         {
           "id": "styleAnchor",
@@ -246,13 +201,7 @@
           "default": "",
           "constraint": "default",
           "description": "暖色、冷色、中性、自定义",
-          "options": [
-            "暖色",
-            "冷色",
-            "中性",
-            "自定义",
-            "自动"
-          ]
+          "options": ["暖色", "冷色", "中性", "自定义", "自动"]
         },
         {
           "id": "colorScheme",
@@ -261,14 +210,7 @@
           "default": "",
           "constraint": "default",
           "description": "单色、互补色、邻近色、电影配色、自定义",
-          "options": [
-            "单色",
-            "互补色",
-            "邻近色",
-            "电影配色",
-            "自定义",
-            "自动"
-          ]
+          "options": ["单色", "互补色", "邻近色", "电影配色", "自定义", "自动"]
         },
         {
           "id": "saturation",
@@ -277,12 +219,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "低、中、高、自动",
-          "options": [
-            "低",
-            "中",
-            "高",
-            "自动"
-          ]
+          "options": ["低", "中", "高", "自动"]
         },
         {
           "id": "contrast",
@@ -291,12 +228,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "低、中、高、自动",
-          "options": [
-            "低",
-            "中",
-            "高",
-            "自动"
-          ]
+          "options": ["低", "中", "高", "自动"]
         },
         {
           "id": "palette",
@@ -313,11 +245,7 @@
           "default": "",
           "constraint": "default",
           "description": "严格、允许指定变化、自动",
-          "options": [
-            "严格",
-            "允许指定变化",
-            "自动"
-          ]
+          "options": ["严格", "允许指定变化", "自动"]
         }
       ]
     },
@@ -332,16 +260,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "大远景、远景、全景、中景、近景、特写、大特写、自动",
-          "options": [
-            "大远景",
-            "远景",
-            "全景",
-            "中景",
-            "近景",
-            "特写",
-            "大特写",
-            "自动"
-          ]
+          "options": ["大远景", "远景", "全景", "中景", "近景", "特写", "大特写", "自动"]
         },
         {
           "id": "cameraAngle",
@@ -350,14 +269,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "平视、俯视、仰视、鸟瞰、低机位、自动",
-          "options": [
-            "平视",
-            "俯视",
-            "仰视",
-            "鸟瞰",
-            "低机位",
-            "自动"
-          ]
+          "options": ["平视", "俯视", "仰视", "鸟瞰", "低机位", "自动"]
         },
         {
           "id": "cameraSupport",
@@ -366,14 +278,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "固定三脚架、手持、稳定器、航拍、轨道、自动",
-          "options": [
-            "固定三脚架",
-            "手持",
-            "稳定器",
-            "航拍",
-            "轨道",
-            "自动"
-          ]
+          "options": ["固定三脚架", "手持", "稳定器", "航拍", "轨道", "自动"]
         },
         {
           "id": "cameraHeight",
@@ -390,14 +295,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "广角、标准、长焦、微距、自定义、自动",
-          "options": [
-            "广角",
-            "标准",
-            "长焦",
-            "微距",
-            "自定义",
-            "自动"
-          ]
+          "options": ["广角", "标准", "长焦", "微距", "自定义", "自动"]
         },
         {
           "id": "depthOfField",
@@ -406,11 +304,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "深景深、浅景深、自动",
-          "options": [
-            "深景深",
-            "浅景深",
-            "自动"
-          ]
+          "options": ["深景深", "浅景深", "自动"]
         },
         {
           "id": "composition",
@@ -419,14 +313,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "居中、三分法、对称、引导线、留白、自动",
-          "options": [
-            "居中",
-            "三分法",
-            "对称",
-            "引导线",
-            "留白",
-            "自动"
-          ]
+          "options": ["居中", "三分法", "对称", "引导线", "留白", "自动"]
         },
         {
           "id": "subjectPosition",
@@ -435,12 +322,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "居中、偏左、偏右、自动",
-          "options": [
-            "居中",
-            "偏左",
-            "偏右",
-            "自动"
-          ]
+          "options": ["居中", "偏左", "偏右", "自动"]
         },
         {
           "id": "focusMode",
@@ -449,12 +331,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "固定对焦、跟随对焦、焦点转移、自动",
-          "options": [
-            "固定对焦",
-            "跟随对焦",
-            "焦点转移",
-            "自动"
-          ]
+          "options": ["固定对焦", "跟随对焦", "焦点转移", "自动"]
         },
         {
           "id": "spatialScale",
@@ -463,15 +340,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "微缩、室内、街道、城市、宏观、史诗级、自动",
-          "options": [
-            "微缩",
-            "室内",
-            "街道",
-            "城市",
-            "宏观",
-            "史诗级",
-            "自动"
-          ]
+          "options": ["微缩", "室内", "街道", "城市", "宏观", "史诗级", "自动"]
         },
         {
           "id": "cameraStability",
@@ -480,13 +349,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "完全稳定、轻微浮动、自然手持、剧烈晃动、自动",
-          "options": [
-            "完全稳定",
-            "轻微浮动",
-            "自然手持",
-            "剧烈晃动",
-            "自动"
-          ]
+          "options": ["完全稳定", "轻微浮动", "自然手持", "剧烈晃动", "自动"]
         }
       ]
     },
@@ -501,12 +364,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "固定为主、适度运镜、动态运镜、自动",
-          "options": [
-            "固定为主",
-            "适度运镜",
-            "动态运镜",
-            "自动"
-          ]
+          "options": ["固定为主", "适度运镜", "动态运镜", "自动"]
         },
         {
           "id": "allowedMoves",
@@ -515,17 +373,7 @@
           "default": "",
           "constraint": "default",
           "description": "推、拉、摇、移、跟随、环绕、升降、航拍、固定",
-          "options": [
-            "推",
-            "拉",
-            "摇",
-            "移",
-            "跟随",
-            "环绕",
-            "升降",
-            "航拍",
-            "固定"
-          ]
+          "options": ["推", "拉", "摇", "移", "跟随", "环绕", "升降", "航拍", "固定"]
         },
         {
           "id": "movementSpeed",
@@ -534,14 +382,7 @@
           "default": "根据剧情",
           "constraint": "default",
           "description": "极慢、慢、中、快、根据剧情",
-          "options": [
-            "极慢",
-            "慢",
-            "中",
-            "快",
-            "根据剧情",
-            "自动"
-          ]
+          "options": ["极慢", "慢", "中", "快", "根据剧情", "自动"]
         },
         {
           "id": "editingRhythm",
@@ -550,13 +391,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "舒缓、适中、紧凑、快速、自动",
-          "options": [
-            "舒缓",
-            "适中",
-            "紧凑",
-            "快速",
-            "自动"
-          ]
+          "options": ["舒缓", "适中", "紧凑", "快速", "自动"]
         },
         {
           "id": "transitions",
@@ -565,13 +400,7 @@
           "default": "",
           "constraint": "default",
           "description": "硬切、淡入淡出、叠化、遮挡转场、匹配剪辑",
-          "options": [
-            "硬切",
-            "淡入淡出",
-            "叠化",
-            "遮挡转场",
-            "匹配剪辑"
-          ]
+          "options": ["硬切", "淡入淡出", "叠化", "遮挡转场", "匹配剪辑"]
         },
         {
           "id": "shotContinuity",
@@ -580,12 +409,7 @@
           "default": "普通",
           "constraint": "default",
           "description": "严格、普通、允许跳切",
-          "options": [
-            "严格",
-            "普通",
-            "允许跳切",
-            "自动"
-          ]
+          "options": ["严格", "普通", "允许跳切", "自动"]
         },
         {
           "id": "screenAxis",
@@ -594,11 +418,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "保持方向、允许有动机的跨轴、自动",
-          "options": [
-            "保持方向",
-            "允许有动机的跨轴",
-            "自动"
-          ]
+          "options": ["保持方向", "允许有动机的跨轴", "自动"]
         },
         {
           "id": "shotEnding",
@@ -607,12 +427,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "保持稳定、动作结束、预留转场、自动",
-          "options": [
-            "保持稳定",
-            "动作结束",
-            "预留转场",
-            "自动"
-          ]
+          "options": ["保持稳定", "动作结束", "预留转场", "自动"]
         }
       ]
     },
@@ -627,14 +442,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "自然光、室内灯光、摄影棚光、月光、混合光、自动",
-          "options": [
-            "自然光",
-            "室内灯光",
-            "摄影棚光",
-            "月光",
-            "混合光",
-            "自动"
-          ]
+          "options": ["自然光", "室内灯光", "摄影棚光", "月光", "混合光", "自动"]
         },
         {
           "id": "keyDirection",
@@ -643,13 +451,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "正面、侧面、背面、顶光、自动",
-          "options": [
-            "正面",
-            "侧面",
-            "背面",
-            "顶光",
-            "自动"
-          ]
+          "options": ["正面", "侧面", "背面", "顶光", "自动"]
         },
         {
           "id": "lightSoftness",
@@ -658,12 +460,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "柔光、中等、硬光、自动",
-          "options": [
-            "柔光",
-            "中等",
-            "硬光",
-            "自动"
-          ]
+          "options": ["柔光", "中等", "硬光", "自动"]
         },
         {
           "id": "colorTemperature",
@@ -672,12 +469,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "冷色、暖色、中性、自动",
-          "options": [
-            "冷色",
-            "暖色",
-            "中性",
-            "自动"
-          ]
+          "options": ["冷色", "暖色", "中性", "自动"]
         },
         {
           "id": "lightIntensity",
@@ -686,12 +478,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "低、中、高、自动",
-          "options": [
-            "低",
-            "中",
-            "高",
-            "自动"
-          ]
+          "options": ["低", "中", "高", "自动"]
         },
         {
           "id": "shadows",
@@ -700,13 +487,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "柔和、清晰、强烈、多层次、自动",
-          "options": [
-            "柔和",
-            "清晰",
-            "强烈",
-            "多层次",
-            "自动"
-          ]
+          "options": ["柔和", "清晰", "强烈", "多层次", "自动"]
         },
         {
           "id": "lightingContrast",
@@ -715,12 +496,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "低反差、中反差、高反差、自动",
-          "options": [
-            "低反差",
-            "中反差",
-            "高反差",
-            "自动"
-          ]
+          "options": ["低反差", "中反差", "高反差", "自动"]
         },
         {
           "id": "atmosphere",
@@ -737,12 +513,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "禁用、适度、明显、自动",
-          "options": [
-            "禁用",
-            "适度",
-            "明显",
-            "自动"
-          ]
+          "options": ["禁用", "适度", "明显", "自动"]
         },
         {
           "id": "highlightControl",
@@ -751,13 +522,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "柔和、自然、强烈、禁止过曝、自动",
-          "options": [
-            "柔和",
-            "自然",
-            "强烈",
-            "禁止过曝",
-            "自动"
-          ]
+          "options": ["柔和", "自然", "强烈", "禁止过曝", "自动"]
         }
       ]
     },
@@ -772,14 +537,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "写实、卡通夸张、定格、武术、机械、自动",
-          "options": [
-            "写实",
-            "卡通夸张",
-            "定格",
-            "武术",
-            "机械",
-            "自动"
-          ]
+          "options": ["写实", "卡通夸张", "定格", "武术", "机械", "自动"]
         },
         {
           "id": "motionAmplitude",
@@ -788,13 +546,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "微动作、小幅、中幅、大幅、自动",
-          "options": [
-            "微动作",
-            "小幅",
-            "中幅",
-            "大幅",
-            "自动"
-          ]
+          "options": ["微动作", "小幅", "中幅", "大幅", "自动"]
         },
         {
           "id": "actingIntensity",
@@ -803,13 +555,7 @@
           "default": "自然",
           "constraint": "default",
           "description": "克制、自然、鲜明、夸张、自动",
-          "options": [
-            "克制",
-            "自然",
-            "鲜明",
-            "夸张",
-            "自动"
-          ]
+          "options": ["克制", "自然", "鲜明", "夸张", "自动"]
         },
         {
           "id": "motionSpeed",
@@ -818,12 +564,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "慢速、正常、快速、自动",
-          "options": [
-            "慢速",
-            "正常",
-            "快速",
-            "自动"
-          ]
+          "options": ["慢速", "正常", "快速", "自动"]
         },
         {
           "id": "motionComplexity",
@@ -832,12 +573,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "简单、中等、复杂、自动",
-          "options": [
-            "简单",
-            "中等",
-            "复杂",
-            "自动"
-          ]
+          "options": ["简单", "中等", "复杂", "自动"]
         },
         {
           "id": "physics",
@@ -846,12 +582,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "真实物理、风格化物理、自定义世界规则",
-          "options": [
-            "真实物理",
-            "风格化物理",
-            "自定义世界规则",
-            "自动"
-          ]
+          "options": ["真实物理", "风格化物理", "自定义世界规则", "自动"]
         },
         {
           "id": "expression",
@@ -860,12 +591,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "细腻、自然、夸张、自动",
-          "options": [
-            "细腻",
-            "自然",
-            "夸张",
-            "自动"
-          ]
+          "options": ["细腻", "自然", "夸张", "自动"]
         },
         {
           "id": "backgroundMotion",
@@ -874,12 +600,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "静止、轻微动态、丰富动态、自动",
-          "options": [
-            "静止",
-            "轻微动态",
-            "丰富动态",
-            "自动"
-          ]
+          "options": ["静止", "轻微动态", "丰富动态", "自动"]
         },
         {
           "id": "interaction",
@@ -888,12 +609,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "独立表演、交替互动、同步动作、自动",
-          "options": [
-            "独立表演",
-            "交替互动",
-            "同步动作",
-            "自动"
-          ]
+          "options": ["独立表演", "交替互动", "同步动作", "自动"]
         },
         {
           "id": "motionTransition",
@@ -902,12 +618,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "连续平滑、定格跳动、爆发式、自动",
-          "options": [
-            "连续平滑",
-            "定格跳动",
-            "爆发式",
-            "自动"
-          ]
+          "options": ["连续平滑", "定格跳动", "爆发式", "自动"]
         },
         {
           "id": "actionRequirements",
@@ -930,12 +641,7 @@
           "default": "按需",
           "constraint": "default",
           "description": "禁用、按需、丰富",
-          "options": [
-            "禁用",
-            "按需",
-            "丰富",
-            "自动"
-          ]
+          "options": ["禁用", "按需", "丰富", "自动"]
         },
         {
           "id": "effectTypes",
@@ -944,15 +650,7 @@
           "default": "",
           "constraint": "default",
           "description": "魔法、粒子、能量、烟雾、火焰、水流、天气等",
-          "options": [
-            "魔法",
-            "粒子",
-            "能量",
-            "烟雾",
-            "火焰",
-            "水流",
-            "天气等"
-          ],
+          "options": ["魔法", "粒子", "能量", "烟雾", "火焰", "水流", "天气等"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -965,14 +663,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "写实、卡通、漫画、抽象、手作风格、自动",
-          "options": [
-            "写实",
-            "卡通",
-            "漫画",
-            "抽象",
-            "手作风格",
-            "自动"
-          ],
+          "options": ["写实", "卡通", "漫画", "抽象", "手作风格", "自动"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -985,12 +676,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "轻微、中等、强烈、自动",
-          "options": [
-            "轻微",
-            "中等",
-            "强烈",
-            "自动"
-          ],
+          "options": ["轻微", "中等", "强烈", "自动"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -1003,12 +689,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "稀疏、中等、密集、自动",
-          "options": [
-            "稀疏",
-            "中等",
-            "密集",
-            "自动"
-          ],
+          "options": ["稀疏", "中等", "密集", "自动"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -1021,12 +702,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "柔和、中等、强烈、自动",
-          "options": [
-            "柔和",
-            "中等",
-            "强烈",
-            "自动"
-          ],
+          "options": ["柔和", "中等", "强烈", "自动"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -1039,12 +715,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "禁用、轻微、明显、自动",
-          "options": [
-            "禁用",
-            "轻微",
-            "明显",
-            "自动"
-          ],
+          "options": ["禁用", "轻微", "明显", "自动"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -1057,12 +728,7 @@
           "default": "",
           "constraint": "default",
           "description": "物理碰撞、光照交互、贴合主体、无",
-          "options": [
-            "物理碰撞",
-            "光照交互",
-            "贴合主体",
-            "无"
-          ],
+          "options": ["物理碰撞", "光照交互", "贴合主体", "无"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -1075,13 +741,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "自然消失、渐隐、粒子分解、自定义、自动",
-          "options": [
-            "自然消失",
-            "渐隐",
-            "粒子分解",
-            "自定义",
-            "自动"
-          ],
+          "options": ["自然消失", "渐隐", "粒子分解", "自定义", "自动"],
           "visibleWhen": {
             "field": "effects.effectPolicy",
             "not": "禁用"
@@ -1112,12 +772,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "原生音频、后期配音、无声、自动",
-          "options": [
-            "原生音频",
-            "后期配音",
-            "无声",
-            "自动"
-          ]
+          "options": ["原生音频", "后期配音", "无声", "自动"]
         },
         {
           "id": "dialogueLanguage",
@@ -1126,13 +781,7 @@
           "default": "",
           "constraint": "default",
           "description": "中文、英文、其他语言、混合",
-          "options": [
-            "中文",
-            "英文",
-            "其他语言",
-            "混合",
-            "自动"
-          ]
+          "options": ["中文", "英文", "其他语言", "混合", "自动"]
         },
         {
           "id": "pronunciation",
@@ -1149,12 +798,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "慢速、正常、快速、自动",
-          "options": [
-            "慢速",
-            "正常",
-            "快速",
-            "自动"
-          ]
+          "options": ["慢速", "正常", "快速", "自动"]
         },
         {
           "id": "dialogueFidelity",
@@ -1163,12 +807,7 @@
           "default": "原文锁定",
           "constraint": "default",
           "description": "原文锁定、允许润色、允许改写",
-          "options": [
-            "原文锁定",
-            "允许润色",
-            "允许改写",
-            "自动"
-          ]
+          "options": ["原文锁定", "允许润色", "允许改写", "自动"]
         },
         {
           "id": "lipSync",
@@ -1177,12 +816,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "严格、普通、无需同步",
-          "options": [
-            "严格",
-            "普通",
-            "无需同步",
-            "自动"
-          ]
+          "options": ["严格", "普通", "无需同步", "自动"]
         },
         {
           "id": "dialogueTurns",
@@ -1191,12 +825,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "严格交替、自然交谈、允许重叠",
-          "options": [
-            "严格交替",
-            "自然交谈",
-            "允许重叠",
-            "自动"
-          ]
+          "options": ["严格交替", "自然交谈", "允许重叠", "自动"]
         },
         {
           "id": "ambience",
@@ -1205,13 +834,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "禁用、轻微、自然、丰富、自动",
-          "options": [
-            "禁用",
-            "轻微",
-            "自然",
-            "丰富",
-            "自动"
-          ]
+          "options": ["禁用", "轻微", "自然", "丰富", "自动"]
         },
         {
           "id": "soundEffects",
@@ -1220,12 +843,7 @@
           "default": "按需",
           "constraint": "default",
           "description": "禁用、按需、突出",
-          "options": [
-            "禁用",
-            "按需",
-            "突出",
-            "自动"
-          ]
+          "options": ["禁用", "按需", "突出", "自动"]
         },
         {
           "id": "music",
@@ -1234,14 +852,7 @@
           "default": "",
           "constraint": "default",
           "description": "无、轻音乐、电影配乐、电子音乐、自定义、自动",
-          "options": [
-            "无",
-            "轻音乐",
-            "电影配乐",
-            "电子音乐",
-            "自定义",
-            "自动"
-          ]
+          "options": ["无", "轻音乐", "电影配乐", "电子音乐", "自定义", "自动"]
         },
         {
           "id": "audioPriority",
@@ -1250,12 +861,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "对白优先、均衡、音乐优先",
-          "options": [
-            "对白优先",
-            "均衡",
-            "音乐优先",
-            "自动"
-          ]
+          "options": ["对白优先", "均衡", "音乐优先", "自动"]
         },
         {
           "id": "silencePolicy",
@@ -1264,12 +870,7 @@
           "default": "自动",
           "constraint": "default",
           "description": "保留停顿、自动补充环境声、连续声音、自动",
-          "options": [
-            "保留停顿",
-            "自动补充环境声",
-            "连续声音",
-            "自动"
-          ]
+          "options": ["保留停顿", "自动补充环境声", "连续声音", "自动"]
         },
         {
           "id": "voiceConsistency",
@@ -1292,12 +893,7 @@
           "default": "",
           "constraint": "default",
           "description": "禁止、允许、后期添加",
-          "options": [
-            "禁止",
-            "允许",
-            "后期添加",
-            "自动"
-          ]
+          "options": ["禁止", "允许", "后期添加", "自动"]
         },
         {
           "id": "visibleText",
@@ -1306,12 +902,7 @@
           "default": "",
           "constraint": "default",
           "description": "禁止、仅允许指定文字、允许",
-          "options": [
-            "禁止",
-            "仅允许指定文字",
-            "允许",
-            "自动"
-          ]
+          "options": ["禁止", "仅允许指定文字", "允许", "自动"]
         },
         {
           "id": "textLanguage",
@@ -1320,13 +911,7 @@
           "default": "",
           "constraint": "default",
           "description": "中文、英文、混合、自定义",
-          "options": [
-            "中文",
-            "英文",
-            "混合",
-            "自定义",
-            "自动"
-          ]
+          "options": ["中文", "英文", "混合", "自定义", "自动"]
         },
         {
           "id": "uiElements",
@@ -1335,12 +920,7 @@
           "default": "",
           "constraint": "default",
           "description": "禁止、按需、允许",
-          "options": [
-            "禁止",
-            "按需",
-            "允许",
-            "自动"
-          ]
+          "options": ["禁止", "按需", "允许", "自动"]
         },
         {
           "id": "branding",
@@ -1349,12 +929,7 @@
           "default": "",
           "constraint": "default",
           "description": "禁止、仅指定标识、允许",
-          "options": [
-            "禁止",
-            "仅指定标识",
-            "允许",
-            "自动"
-          ]
+          "options": ["禁止", "仅指定标识", "允许", "自动"]
         },
         {
           "id": "textFidelity",
@@ -1363,11 +938,7 @@
           "default": "严格",
           "constraint": "default",
           "description": "严格、普通",
-          "options": [
-            "严格",
-            "普通",
-            "自动"
-          ]
+          "options": ["严格", "普通", "自动"]
         },
         {
           "id": "textPlacement",
@@ -1376,11 +947,7 @@
           "default": "",
           "constraint": "default",
           "description": "道具文字、场景文字、后期叠加",
-          "options": [
-            "道具文字",
-            "场景文字",
-            "后期叠加"
-          ]
+          "options": ["道具文字", "场景文字", "后期叠加"]
         }
       ]
     },
@@ -1395,11 +962,7 @@
           "default": "严格",
           "constraint": "default",
           "description": "严格、普通",
-          "options": [
-            "严格",
-            "普通",
-            "自动"
-          ]
+          "options": ["严格", "普通", "自动"]
         },
         {
           "id": "appearance",
@@ -1408,11 +971,7 @@
           "default": "严格",
           "constraint": "default",
           "description": "严格、允许指定变化",
-          "options": [
-            "严格",
-            "允许指定变化",
-            "自动"
-          ]
+          "options": ["严格", "允许指定变化", "自动"]
         },
         {
           "id": "voice",
@@ -1421,11 +980,7 @@
           "default": "严格",
           "constraint": "default",
           "description": "严格、普通",
-          "options": [
-            "严格",
-            "普通",
-            "自动"
-          ]
+          "options": ["严格", "普通", "自动"]
         },
         {
           "id": "wardrobe",
@@ -1434,11 +989,7 @@
           "default": "按剧情变化",
           "constraint": "default",
           "description": "锁定、按剧情变化",
-          "options": [
-            "锁定",
-            "按剧情变化",
-            "自动"
-          ]
+          "options": ["锁定", "按剧情变化", "自动"]
         },
         {
           "id": "environmentLayout",
@@ -1447,11 +998,7 @@
           "default": "严格",
           "constraint": "default",
           "description": "严格、允许变化",
-          "options": [
-            "严格",
-            "允许变化",
-            "自动"
-          ]
+          "options": ["严格", "允许变化", "自动"]
         },
         {
           "id": "propState",
@@ -1460,11 +1007,7 @@
           "default": "严格",
           "constraint": "default",
           "description": "严格、普通",
-          "options": [
-            "严格",
-            "普通",
-            "自动"
-          ]
+          "options": ["严格", "普通", "自动"]
         },
         {
           "id": "relativeScale",
@@ -1473,11 +1016,7 @@
           "default": "固定比例",
           "constraint": "default",
           "description": "固定比例、允许变化",
-          "options": [
-            "固定比例",
-            "允许变化",
-            "自动"
-          ]
+          "options": ["固定比例", "允许变化", "自动"]
         },
         {
           "id": "spatialRelation",
@@ -1486,11 +1025,7 @@
           "default": "按照分镜变化",
           "constraint": "default",
           "description": "固定、按照分镜变化",
-          "options": [
-            "固定",
-            "按照分镜变化",
-            "自动"
-          ]
+          "options": ["固定", "按照分镜变化", "自动"]
         },
         {
           "id": "timeContinuity",
@@ -1499,11 +1034,7 @@
           "default": "",
           "constraint": "default",
           "description": "严格、允许跳跃",
-          "options": [
-            "严格",
-            "允许跳跃",
-            "自动"
-          ]
+          "options": ["严格", "允许跳跃", "自动"]
         },
         {
           "id": "lightContinuity",
@@ -1512,11 +1043,7 @@
           "default": "按剧情变化",
           "constraint": "default",
           "description": "严格、按剧情变化",
-          "options": [
-            "严格",
-            "按剧情变化",
-            "自动"
-          ]
+          "options": ["严格", "按剧情变化", "自动"]
         },
         {
           "id": "clipConnection",
@@ -1525,12 +1052,7 @@
           "default": "普通",
           "constraint": "default",
           "description": "严格、普通、独立片段",
-          "options": [
-            "严格",
-            "普通",
-            "独立片段",
-            "自动"
-          ]
+          "options": ["严格", "普通", "独立片段", "自动"]
         }
       ]
     },
@@ -1538,6 +1060,14 @@
       "id": "business",
       "name": "业务规范",
       "fields": [
+        {
+          "id": "idea",
+          "label": "创作想法",
+          "type": "textarea",
+          "default": "",
+          "constraint": "default",
+          "description": "记录项目最初的核心想法，后续故事创作以此为起点"
+        },
         {
           "id": "tags",
           "label": "自定义规范标签",
@@ -1563,4 +1093,3 @@
     }
   ]
 }
-

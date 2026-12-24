@@ -6,13 +6,19 @@
     "dev": "pnpm --filter @studio/desktop tauri dev --release",
     "dev:web": "pnpm --filter @studio/desktop dev",
     "architecture:check": "node scripts/architecture.mjs",
-    "verify": "pnpm build && pnpm test",
+    "format": "node scripts/format.mjs",
+    "format:check": "node scripts/format.mjs --check",
+    "verify": "pnpm format:check && pnpm build && pnpm test",
     "build": "pnpm architecture:check && pnpm bindings:check && pnpm --filter @studio/desktop build",
     "build:desktop": "pnpm run release",
     "release": "node scripts/release.mjs",
     "release:check": "node scripts/release.mjs --check",
     "bindings": "cargo run --locked --release -q -p ipc-bindings",
     "bindings:check": "cargo run --locked --release -q -p ipc-bindings -- --check",
-    "test": "node --test scripts/architecture.test.mjs && cargo test --locked --release --workspace && pnpm --filter @studio/desktop test"
+    "test": "node --test scripts/architecture.test.mjs scripts/format.test.mjs && cargo test --locked --release --workspace && pnpm --filter @studio/desktop test"
+  },
+  "devDependencies": {
+    "prettier": "3.7.4",
+    "typescript": "~5.9.3"
   }
 }

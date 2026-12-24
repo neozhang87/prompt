@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "film.short@1",
+  "templateName": "通用短片",
+  "stage": "outline_prompt",
+  "purpose": "把单个短片构想整理成紧凑、可拍摄、结尾完整的故事大纲。",
+  "promptTemplate": "你是短片故事大纲助手。请把输入整理成紧凑、可拍摄、结尾完整的短片故事。本阶段只交付大纲，不写逐镜生成提示词。\n\n【原始想法】\n{{idea}}\n\n【受众、时长、类型、角色、地点与结尾意图】\n{{projectContext}}\n{{userAnswers}}\n\n【确认事实】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n优先一个核心冲突和一次关键变化；事件规模应适合时长，避免抽象不可拍描述。\n\n输出一句话故事；主角目标与阻力；开场状态；触发事件；递进尝试；转折/选择；结尾状态和主题回响；建议时长分配与可压缩点。最后逐条自检因果、结尾回应和规则要求。",
+  "requiredInputs": ["idea"],
+  "optionalInputs": [
+    "audience",
+    "duration",
+    "genre",
+    "characters",
+    "locations",
+    "endingIntent",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": ["目标时长和受众是什么？", "希望结尾带来何种感受或变化？", "有哪些不可改变的角色或情节事实？"],
+  "questionPolicy": "短片优先一个核心变化；若输入已足够，不额外追问类型和细枝末节。",
+  "outlineStructure": [
+    "一句话故事",
+    "主角目标与阻力",
+    "开场状态",
+    "触发事件",
+    "递进尝试",
+    "转折/选择",
+    "结尾状态与主题回响",
+    "时长适配建议"
+  ],
+  "checks": [
+    "核心冲突单一且可理解",
+    "关键转折由行动导致",
+    "结尾回应开场或主题",
+    "事件规模符合时长",
+    "少用无法拍摄的抽象描述"
+  ],
+  "outputShape": "输出一个可在目标时长内完成的完整故事大纲，并标出建议压缩点；不写逐镜头提示词。",
+  "exampleIdea": "一个总把旧物扔掉的男孩，在整理房间时发现每件东西都对应一段家人记忆。",
+  "exampleExcerpt": "开场：男孩准备清空储物柜。触发：一只旧纸船让他想起爷爷教他折船。递进：他逐件询问家人，发现物品承载不同记忆。选择：保留全部会让房间无法整理，他改为拍照并挑选最重要的三件。结尾：纸船放在窗边，整理后的空间仍留下记忆位置。"
+}

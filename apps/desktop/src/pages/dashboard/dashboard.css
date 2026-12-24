@@ -1,47 +1,233 @@
-.appFrame[hidden] {display:none}
-.appHeader .backHome {border-left:1px solid var(--line);border-radius:0;color:var(--green);padding:4px 12px}
-.dashboard {height:calc(100% - 40px);display:grid;grid-template-columns:clamp(180px,18vw,232px) minmax(0,1fr);background:#f5f7f5}
-.dashboard nav {display:flex;flex-direction:column;gap:4px;padding:24px 12px 16px;border-right:1px solid var(--line);background:#fbfcfb}
-.dashboard nav h2 {padding:0 12px 14px;font-size:14px}
-.dashboard nav button {justify-content:flex-start;gap:10px;padding:10px 12px;font-size:13px}
-.dashboard nav small,.dashboard .scratch svg:last-child {margin-left:auto;font-size:12px}
-.dashboard nav button[aria-pressed=true] {background:#e4efe7;color:var(--green);font-weight:600}
-.dashboard .scratch {margin-top:auto;border:1px solid var(--line);background:white}
-.dashboardBody {min-width:0;overflow:auto;padding:clamp(24px,3vw,52px)}
-.dashboardInner {width:100%;max-width:1600px;margin:0 auto}
-.startBanner {display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:210px;background:linear-gradient(105deg,#edf5ef,#deeee4);padding:28px clamp(24px,3vw,52px);border:1px solid #d5e5da;border-radius:12px}
-.startBanner h1 {font-size:24px;font-weight:650;letter-spacing:.02em;margin:0;color:#1b4737}
-.startBanner p {margin:6px 0 20px;color:#526d60}
-.storyArt {width:clamp(220px,24%,360px);max-width:360px;flex:none}
-.startActions {display:flex;gap:10px}
-.dashboard .startActions button {padding:9px 16px;font-size:13px}
-.startActions .outline {background:#ffffffc9}
-.dashboardTools {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:clamp(24px,2.3vw,36px) 0 16px}
-.dashboardTools h2 {font-size:16px}
-.dashboardTools label {background:white;border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:#75887d}
-.dashboardTools label:focus-within {border-color:#689885}
-.dashboardTools input {font:inherit;font-size:12px;border:0;outline:none;width:clamp(140px,16vw,220px)}
-.projectGrid {display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
-.dashboard .projectTile {display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;text-align:left;border:1px solid var(--line);background:white;padding:18px;border-radius:9px}
-.dashboard .projectTile:hover {border-color:#8cb59e;background:#fcfffd;box-shadow:0 3px 12px #2346320a}
-.tileName {display:flex;align-items:center;gap:10px;color:#243b30;font-size:14px}
-.tileName svg,.projectEmpty svg {width:34px;height:34px;flex:none;padding:7px;background:#e8f2eb;border-radius:7px;color:var(--green)}
-.tileName strong,.tilePath {overflow:hidden;text-overflow:ellipsis}
-.tilePath {color:#6b7a71;direction:rtl;unicode-bidi:plaintext}
-.projectTile small {font-size:12px;padding-top:10px;border-top:1px solid #edf1ee}
-.projectEmpty {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:48px 16px;border-radius:10px;border:1px dashed #cedbd1;background:#ffffff99;color:#62766a}
-.projectDialog .saveLocation {display:flex;align-items:center;gap:15px}
-.projectDialog .saveLocation input {flex:1;min-width:0}
-.projectDialog .savePreview {display:block;margin:6px 0 0 67px;font-size:12px;overflow-wrap:anywhere;user-select:text}
-.projectDialog .actions small {overflow-wrap:anywhere}
+.appFrame[hidden] {
+  display: none;
+}
+.appHeader .backHome {
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--green);
+  padding: 4px 12px;
+}
+.dashboard {
+  height: calc(100% - 40px);
+  display: grid;
+  grid-template-columns: clamp(180px, 18vw, 232px) minmax(0, 1fr);
+  background: #f5f7f5;
+}
+.dashboard nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 12px 16px;
+  border-right: 1px solid var(--line);
+  background: #fbfcfb;
+}
+.dashboard nav h2 {
+  padding: 0 12px 14px;
+  font-size: 14px;
+}
+.dashboard nav button {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.dashboard nav small,
+.dashboard .scratch svg:last-child {
+  margin-left: auto;
+  font-size: 12px;
+}
+.dashboard nav button[aria-pressed='true'] {
+  background: #e4efe7;
+  color: var(--green);
+  font-weight: 600;
+}
+.dashboard .scratch {
+  margin-top: auto;
+  border: 1px solid var(--line);
+  background: white;
+}
+.dashboardBody {
+  min-width: 0;
+  overflow: auto;
+  padding: clamp(24px, 3vw, 52px);
+}
+.dashboardInner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.startBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 210px;
+  background: linear-gradient(105deg, #edf5ef, #deeee4);
+  padding: 28px clamp(24px, 3vw, 52px);
+  border: 1px solid #d5e5da;
+  border-radius: 12px;
+}
+.startBanner h1 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: #1b4737;
+}
+.startBanner p {
+  margin: 6px 0 20px;
+  color: #526d60;
+}
+.storyArt {
+  width: clamp(220px, 24%, 360px);
+  max-width: 360px;
+  flex: none;
+}
+.startActions {
+  display: flex;
+  gap: 10px;
+}
+.dashboard .startActions button {
+  padding: 9px 16px;
+  font-size: 13px;
+}
+.startActions .outline {
+  background: #ffffffc9;
+}
+.dashboardTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: clamp(24px, 2.3vw, 36px) 0 16px;
+}
+.dashboardTools h2 {
+  font-size: 16px;
+}
+.dashboardTools label {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #75887d;
+}
+.dashboardTools label:focus-within {
+  border-color: #689885;
+}
+.dashboardTools input {
+  font: inherit;
+  font-size: 12px;
+  border: 0;
+  outline: none;
+  width: clamp(140px, 16vw, 220px);
+}
+.projectGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+.dashboard .projectTile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 18px;
+  border-radius: 9px;
+}
+.dashboard .projectTile:hover {
+  border-color: #8cb59e;
+  background: #fcfffd;
+  box-shadow: 0 3px 12px #2346320a;
+}
+.tileName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #243b30;
+  font-size: 14px;
+}
+.tileName svg,
+.projectEmpty svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 7px;
+  background: #e8f2eb;
+  border-radius: 7px;
+  color: var(--green);
+}
+.tileName strong,
+.tilePath {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tilePath {
+  color: #6b7a71;
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+.projectTile small {
+  font-size: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #edf1ee;
+}
+.projectEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 48px 16px;
+  border-radius: 10px;
+  border: 1px dashed #cedbd1;
+  background: #ffffff99;
+  color: #62766a;
+}
+.projectDialog .saveLocation {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.projectDialog .saveLocation input {
+  flex: 1;
+  min-width: 0;
+}
+.projectDialog .savePreview {
+  display: block;
+  margin: 6px 0 0 67px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.projectDialog .actions small {
+  overflow-wrap: anywhere;
+}
 
 @media (min-width: 1800px) {
-  .dashboardInner {max-width:1680px}
-  .dashboard nav {padding-left:16px;padding-right:16px}
-  .dashboard .projectTile {padding:20px}
+  .dashboardInner {
+    max-width: 1680px;
+  }
+  .dashboard nav {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .dashboard .projectTile {
+    padding: 20px;
+  }
 }
 @media (max-width: 900px) {
-  .dashboard {grid-template-columns:180px minmax(0,1fr)}
-  .dashboardBody {padding:20px}
-  .storyArt {width:28%;min-width:160px}
+  .dashboard {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .dashboardBody {
+    padding: 20px;
+  }
+  .storyArt {
+    width: 28%;
+    min-width: 160px;
+  }
 }

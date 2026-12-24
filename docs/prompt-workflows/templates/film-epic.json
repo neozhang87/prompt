@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "film.epic@1",
+  "templateName": "史诗奇幻",
+  "stage": "outline_prompt",
+  "purpose": "将高概念奇幻构想扩展为有世界规则、人物弧线和规模递进的长篇故事大纲。",
+  "promptTemplate": "你是史诗奇幻长篇大纲设计助手。请将想法发展为世界规则清楚、人物选择推动主线、冲突逐步升级的分层大纲；本阶段不写逐镜提示词。\n\n【原始想法】\n{{idea}}\n\n【世界前提、力量规则、势力、角色及范围】\n{{projectContext}}\n{{userAnswers}}\n\n【确认事实/锁定 canon】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n把未知设定标为建议世界规则；说明力量边界与代价，不让设定堆叠压过人物主线。\n\n输出主题与世界前提；力量规则/限制；主角目标、缺陷与弧线；势力冲突；按篇章/阶段推进的主线；关键选择、代价与高潮；世界后果；连续性锁定项。最后做规则自检并标待确认设定。",
+  "requiredInputs": ["idea"],
+  "optionalInputs": [
+    "worldPremise",
+    "magicRules",
+    "cultures",
+    "factions",
+    "protagonist",
+    "antagonisticForce",
+    "scope",
+    "audience",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": ["故事范围是单片、系列还是多卷？", "力量/魔法的边界和代价是什么？", "主角个人目标与宏大危机如何相连？"],
+  "questionPolicy": "宏大设定需服务人物选择；缺失设定先提出少量选项或标为建议世界规则，不能混作已确认 canon。",
+  "outlineStructure": [
+    "世界前提与核心主题",
+    "力量体系及限制/代价",
+    "主角目标、缺陷与弧线",
+    "势力关系和利益冲突",
+    "按篇章/阶段递进的主线",
+    "关键转折与代价",
+    "高潮选择和世界后果",
+    "需要锁定的连续性事实"
+  ],
+  "checks": [
+    "力量规则前后一致",
+    "冲突逐步升级且代价具体",
+    "主角选择推动事件",
+    "反派/对立力量有可理解目标",
+    "世界设定不过度淹没主线"
+  ],
+  "outputShape": "输出分层长篇大纲，并区分已确认世界观与建议新增设定；每卷/阶段给出角色变化和主线推进。",
+  "exampleIdea": "一座靠巨树根系供能的城市，发现树根正在停止生长。",
+  "exampleExcerpt": "第一阶段：测绘学徒发现能量读数变化，官方归因于季节；第二阶段：不同城区因能源分配发生冲突，学徒发现根系受损与旧采掘工程有关；第三阶段：修复需要关闭城市供能并让各势力共同承担代价。树木是否具有意识列为待定世界规则。"
+}

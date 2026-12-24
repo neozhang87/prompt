@@ -1,0 +1,23 @@
+{
+  "printWidth": 160,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": true,
+  "jsxSingleQuote": false,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "arrowParens": "avoid",
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": ["*.css", "*.json"],
+      "options": { "printWidth": 120 }
+    },
+    {
+      "files": ["*.yml", "*.yaml"],
+      "options": { "printWidth": 120 }
+    }
+  ]
+}

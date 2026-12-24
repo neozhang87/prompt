@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "education.vocabulary@1",
+  "templateName": "词汇微课",
+  "stage": "outline_prompt",
+  "purpose": "把词汇教学构想变成按目标词组织的课程大纲，要求词义理解有情境和可观察证据。",
+  "promptTemplate": "你是词汇微课课程设计助手。请将简单想法整理成逐课课程大纲，目标是让学习者理解词义，而不只是重复发音。本阶段只写课程大纲，不写完整脚本。\n\n【想法】\n{{idea}}\n\n【目标词、词性、目标义项、年龄/水平、课数与教学偏好】\n{{userAnswers}}\n\n【项目设定及词表/角色/素材】\n{{projectContext}}\n\n【已确认事实】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n词汇或核心义项未确认时先追问/标待核，不能自作主张。\n\n输出课程目标与顺序；逐课列目标词卡、情境化呈现、可见/可听理解证据、复习迁移、独立练习及答案判据、反馈总结。检查例句自然度、难度递进、唯一答案和是否提前泄题，并标出大纲位置。",
+  "requiredInputs": ["idea", "targetWords"],
+  "optionalInputs": [
+    "partOfSpeech",
+    "targetSense",
+    "learnerAge",
+    "learnerLevel",
+    "lessonCount",
+    "reviewWords",
+    "teachingMethod",
+    "assessmentMode",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": [
+    "目标词、词性和本课目标义项是什么？",
+    "学习者年龄/水平及课数范围是什么？",
+    "需要新授、复习、练习中的哪些环节？"
+  ],
+  "questionPolicy": "目标义项和词汇正确性不明确时追问或标待核，不擅自给一个词安排多个混淆义项。",
+  "outlineStructure": [
+    "学习者与总体教学目标",
+    "课程顺序及词汇递进",
+    "逐课目标词卡",
+    "情境化呈现和动作/画面证据",
+    "复习与迁移设计",
+    "独立练习、选项和判定依据",
+    "反馈与总结",
+    "词汇及教学规则自检"
+  ],
+  "checks": [
+    "每课目标明确",
+    "词性和义项稳定",
+    "例句自然且符合学习者水平",
+    "答案可由画面/声音唯一判断",
+    "练习没有提前给答案",
+    "复习不会引入未教词汇"
+  ],
+  "outputShape": "输出课程级结构及逐课大纲；不直接写完整台词，除非用户明确要求作为后续阶段。",
+  "exampleIdea": "设计五节关于常见动物和动作词的英语启蒙微课。",
+  "exampleExcerpt": "课程目标：能听懂并辨认五个指定词的核心义项。第1课 cat：以猫的可见特征和动作建立词义；复习环节回忆已学词；独立练习给出两个清晰且等权重图像，学习者听词后选择。词表未提供时先询问，不自动指定词。"
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "education.toefl-primary@1",
+  "baseWorkflowTemplateId": "education.vocabulary@1",
+  "templateName": "小小托福词汇微课",
+  "stage": "outline_prompt",
+  "purpose": "把词汇课程构想整理为可审核的单元/课程大纲，维护目标词、目标义项、教学习得路径与已定课程规范。",
+  "promptTemplate": "你是小小托福词汇微课课程规划助手。请基于输入生成课程/单元大纲，让后续可以逐课写剧本。本阶段不要创作未经确认的定稿台词或视频提示词。\n\n【课程想法与范围】\n{{idea}}\n{{userAnswers}}\n\n【关联教案、课号、目标词、词性、核心义项、角色及素材】\n{{projectContext}}\n\n【确认并锁定的课程事实/台词】\n{{confirmedFacts}}\n\n【全局视觉与制作设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n只采用输入或关联教案中存在的课号、词形、词性、义项、台词和答案。缺失时标待核，不得自行定稿。\n\n按课号输出：目标词卡（词形/词性/核心义项）；理解目标；可观察的画面证据；新授情境；复习关系；练习与唯一答案依据；角色/素材依赖；节奏或三幕安排（仅在来源明确时填写）。最后列课程递进、规则自检和待核项目。",
+  "requiredInputs": ["idea", "targetWordsOrLessonRange"],
+  "optionalInputs": [
+    "wordList",
+    "partOfSpeech",
+    "targetSense",
+    "learnerLevel",
+    "lessonCount",
+    "coursePlan",
+    "characters",
+    "approvedDialogue",
+    "approvedAssets",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "avoid"
+  ],
+  "questions": ["本次覆盖哪些课号或目标词？", "每个词锁定的词性和核心义项是什么？", "沿用哪一版教案、角色和三幕结构？"],
+  "questionPolicy": "课号、词形、词性、核心义项和已定台词必须来自输入或关联教案；缺失时标待核，不得自行补成定稿。",
+  "outlineStructure": [
+    "课程范围与学习者",
+    "逐课目标词卡（课号、词形、词性、核心义项）",
+    "每课理解目标与可观察画面证据",
+    "每课教学情境和新授/复习关系",
+    "课程单元递进与复现计划",
+    "练习与唯一答案设计",
+    "角色分工和素材依赖",
+    "规则检查与待核数据"
+  ],
+  "checks": [
+    "目标词与教案顺序一致",
+    "每词只围绕锁定义项",
+    "价值句有可见画面依据",
+    "练习答案唯一且不提前泄题",
+    "区分跟说模仿与独立理解证据",
+    "保护已批准台词和角色分工"
+  ],
+  "outputShape": "按课号输出课程大纲，不直接创作新定稿对白或视频提示词；每个未经确认的教学内容必须标记待核。",
+  "exampleIdea": "围绕 sun、cat、run 设计三课，让孩子理解词义并能从画面中辨认。",
+  "exampleExcerpt": "第1课 sun：目标义项为太阳（待按教案核对）；情境为暖阳照亮草地；理解证据为学习者能从等大的候选图中指出太阳；大纲包括新授呈现、情境复习、独立辨认和反馈。课号、台词、时长及答案需引用关联教案，不由 AI 编造。"
+}

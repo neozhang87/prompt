@@ -1,0 +1,53 @@
+{
+  "requestVersion": 1,
+  "workflowTemplateId": "film.series@1",
+  "stageId": "outline_prompt",
+  "idea": {
+    "text": "一名刚接手老旧公寓的夜班管理员发现，电梯偶尔会显示不存在的“18层”；每次电梯回来，楼里就会多出一件没人承认属于自己的旧物。",
+    "source": "user_input",
+    "status": "user_provided"
+  },
+  "templateConstraints": [
+    {
+      "id": "video.aspectRatio",
+      "value": "9:16",
+      "status": "template_locked",
+      "promptText": "按 9:16 竖屏构思，不展开镜头设计。"
+    },
+    {
+      "id": "camera.shotScale",
+      "value": "中景",
+      "status": "template_locked",
+      "scope": "整体倾向；本阶段不生成镜头表",
+      "promptText": "整体画面表达以中景倾向为基准；本阶段不需要设计具体景别或镜头表。"
+    },
+    {
+      "id": "editing.editingRhythm",
+      "value": "紧凑",
+      "status": "template_locked",
+      "scope": "整体倾向；不代表单集时长",
+      "promptText": "系列叙事节奏保持紧凑，但不要据此擅自决定单集时长。"
+    }
+  ],
+  "generationPolicy": {
+    "mayProposeMissingStageFields": true,
+    "proposalStatus": "ai_proposal_pending",
+    "mustRegisterEveryNewConcreteSetting": true,
+    "mustPreserveTemplateLocks": true,
+    "mustNotClaimSystemValidation": true,
+    "mayAskQuestions": false,
+    "mustOfferCoherentDraft": true
+  },
+  "confirmedFacts": [],
+  "projectContext": {
+    "episodeCount": 200
+  },
+  "upstreamArtifacts": [],
+  "globalSettings": {},
+  "enabledRules": [],
+  "assets": [],
+  "userAnswers": [],
+  "avoid": [],
+  "promptLanguage": "zh-CN",
+  "stepId": "direction"
+}

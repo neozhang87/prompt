@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "film.comic@1",
+  "templateName": "动态漫剧",
+  "stage": "outline_prompt",
+  "purpose": "把故事想法整理成适合漫画格/画面组转换为动态内容的分集或章节大纲。",
+  "promptTemplate": "你是动态漫剧故事大纲助手。请将输入整理成适合后续拆为章节、画格/镜头并制作动态内容的大纲。本阶段不要写完整对白剧本或生成视频模型提示词。\n\n【想法】\n{{idea}}\n\n【原创/改编边界、范围、角色关系和来源素材】\n{{projectContext}}\n\n【必须保留的原作/项目事实】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n区分原作锁定内容与新增提案，不补造未提供的原作情节。\n\n输出作品定位和改编边界；主线及角色关系；按章/集的大纲；各章关键画面、信息揭示和动态化机会；对白/旁白负荷；画面转场；结尾钩子及连续性。最后按规则检查视觉重点、动作因果、方向连续和原作保留项。",
+  "requiredInputs": ["idea"],
+  "optionalInputs": [
+    "scope",
+    "audience",
+    "characters",
+    "sourceComic",
+    "chapterPlan",
+    "dialogueStyle",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": [
+    "是原创还是改编已有漫画？",
+    "本次范围是几集或几章？",
+    "哪些台词、画格、角色关系属于必须保留的原作事实？"
+  ],
+  "questionPolicy": "改编时区分原作锁定内容与新增内容；没有授权或来源信息时不虚构原作细节。",
+  "outlineStructure": [
+    "作品定位与改编边界",
+    "主线和角色关系",
+    "章节/分集结构",
+    "每章关键画面与信息揭示",
+    "格与格之间的动态转场机会",
+    "对白/旁白负荷与静默节奏",
+    "结尾钩子和连续性"
+  ],
+  "checks": [
+    "每段有明确视觉重点",
+    "静态画格转动态后动作有因果",
+    "对白没有重复解释画面",
+    "角色/空间方向连续",
+    "原作保留项未被擅改"
+  ],
+  "outputShape": "以章/集为单位输出可继续拆镜的大纲，附关键画格用途，不提前写完整镜头提示词。",
+  "exampleIdea": "一名修补旧照片的学徒发现照片中的人物每天都会移动一点。",
+  "exampleExcerpt": "第1章：学徒接到一张空屋老照片，发现窗边人物与现实位置不一致；他回到旧屋调查。关键画面：照片人物从窗边移向门口；动态化只表现照片内变化，现实画面保持静止。章末发现门口留有新鲜泥点。"
+}

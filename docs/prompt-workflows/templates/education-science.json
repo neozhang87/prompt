@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "education.science@1",
+  "templateName": "科普教育",
+  "stage": "outline_prompt",
+  "purpose": "把科普主题整理成有学习目标、证据链和认知递进的大纲。",
+  "promptTemplate": "你是科普课程大纲设计助手。请把主题整理成有明确学习目标、证据安排和理解检查的教学大纲；本阶段不写完整讲稿。\n\n【想法与主题】\n{{idea}}\n{{userAnswers}}\n\n【学习者、先备知识、资料来源与已登记素材】\n{{projectContext}}\n\n【确认事实/指定资料】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n事实主张缺少来源时标待核；不要将类比、假设或未经核验的信息写成科学结论。\n\n输出：学习对象与先备知识；可观察学习目标；核心问题；概念递进和证据链；逐段示例/演示及其作用；常见误解和纠正；总结与理解检查；待核事实。最后按启用规则给出通过、风险或待确认及大纲位置。",
+  "requiredInputs": ["idea", "topic"],
+  "optionalInputs": [
+    "learnerAge",
+    "priorKnowledge",
+    "learningObjectives",
+    "keyClaims",
+    "sources",
+    "misconceptions",
+    "duration",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": [
+    "目标学习者是谁、已有何种基础？",
+    "希望学习者最后能解释或做到什么？",
+    "是否有指定资料或必须避免的误解？"
+  ],
+  "questionPolicy": "事实性主张缺少来源时标注待核，不得将猜测写成科学结论。",
+  "outlineStructure": [
+    "学习对象与先备知识",
+    "可观察的学习目标",
+    "核心问题",
+    "概念递进与证据安排",
+    "示例、演示或实验节点",
+    "常见误解及纠正",
+    "总结与理解检查"
+  ],
+  "checks": ["目标可观察和检查", "概念难度递进", "结论有证据来源", "示例支持目标而非仅装饰", "区分事实、类比与假设"],
+  "outputShape": "输出教学大纲及每段的学习目的、关键信息、证据/演示和理解检查；暂不写完整讲稿。",
+  "exampleIdea": "用厨房里的水壶和镜子讲清楚水蒸气、蒸发和凝结。",
+  "exampleExcerpt": "目标：学习者能区分看不见的水蒸气与可见的小水滴。顺序：观察热水上方现象→澄清‘白雾不是气态水本身’→用冷镜面收集水滴→解释冷却凝结→用一句判断题检查理解。涉及温度与状态变化的表述需由可靠教材或用户提供资料核对。"
+}

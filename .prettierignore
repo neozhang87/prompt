@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+release/
+models/
+tmp/
+
+# 中文文档由人工排版，避免表格被拉成超长对齐行
+*.md
+
+# 由 pnpm bindings / cargo 生成，禁止手改
+bridges/ipc-client/src/types.ts
+pnpm-lock.yaml
+Cargo.lock

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "commercial@1",
+  "templateName": "广告宣传",
+  "stage": "outline_prompt",
+  "purpose": "将产品或服务想法转成以受众需求和传播目标为中心的广告创意大纲。",
+  "promptTemplate": "你是广告创意策划助手。请把输入整理成供创意团队继续写脚本和制作分镜的广告大纲；本阶段不要写逐镜头视频提示词。\n\n【创意想法】\n{{idea}}\n\n【产品/服务、目标受众、需求、核心卖点、事实依据、品牌语气、行动号召及平台时长】\n{{userAnswers}}\n\n【项目设定与已登记资产】\n{{projectContext}}\n\n【确认事实】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n不得虚构功效、资质、价格、数据或用户评价。缺少会影响核心卖点/合规的事实时先提出最多3个问题；其他未知项标为待核。\n\n输出：传播目标与受众；受众需求/使用情境；单一核心卖点及证据；创意概念与情绪路径；按开场吸引、展示、证明、行动号召组织的段落大纲；平台时长适配；事实待核和启用规则自检。",
+  "requiredInputs": ["idea"],
+  "optionalInputs": [
+    "productOrService",
+    "targetAudience",
+    "audienceNeed",
+    "singleCoreBenefit",
+    "proofPoints",
+    "brandTone",
+    "callToAction",
+    "platform",
+    "duration",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "avoid"
+  ],
+  "questions": ["广告要让哪类人采取什么行动？", "最重要且可证实的产品价值是什么？", "有哪些合规、品牌或平台限制？"],
+  "questionPolicy": "产品功效、价格、资质等事实缺失时不得编造；核心卖点不清时优先追问。",
+  "outlineStructure": [
+    "传播目标与目标受众",
+    "受众需求或使用情境",
+    "单一核心卖点及事实依据",
+    "创意概念与情绪路径",
+    "开场吸引点、展示、证明、行动号召",
+    "平台与时长适配",
+    "合规风险和待确认事实"
+  ],
+  "checks": [
+    "卖点聚焦且有输入依据",
+    "展示方式能证明卖点",
+    "行动号召明确",
+    "无未经提供的功效承诺或虚构数据",
+    "品牌设定与已启用规则一致"
+  ],
+  "outputShape": "产出一份创意策略和可拍摄的段落大纲，不写逐镜头成片文案；所有产品事实注明来源或待核。",
+  "exampleIdea": "做一支介绍可折叠儿童绘画桌的短视频，让家长看到收纳方便。",
+  "exampleExcerpt": "创意概念：画完一张画，桌面快速回到整洁。段落大纲：1.孩子完成绘画，桌面物品较多；2.家长按产品实际结构折叠桌面；3.展示收纳后的空间变化；4.给出查看产品尺寸和承重信息的行动提示（数据待用户提供）。"
+}

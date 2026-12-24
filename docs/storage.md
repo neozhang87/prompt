@@ -25,3 +25,8 @@
 版本 2 增加可选 project.workflow_template 与 tree 节点 node_kind。旧数据缺省为通用短片与普通分组，使用已有保存队列提交，不改变正文及素材文件布局。旧版程序可能丢弃新字段，回退前保留项目副本。
 
 项目索引新增可选 workflow_rules 数组，存储规则 ID、名称、适用范围、字段、启用状态、继承标志、指导正文与可选输入模板。旧项目缺省为空，原有正文与素材路径保持兼容。
+
+版本 2 新增可选 `project.story_stage` 字段（JSON 字符串），用于独立保存故事工作台纯剧情阶段（如阶段 1A 方向提案、阶段 1B 立项设定包 `story_bible`、锁定状态、手改保护标记与 `rawReplies` 备份），避免 `<!-- prompt-studio:story:2 -->` 等内部状态标记暴露到用户输入框或污染模型提示词。`project.overview` 仅写入干净的纯文本想法或导出的 `story_bible.md` 摘要。
+
+- **旧项目迁移**：旧项目缺少 `story_stage` 时，读取阶段 1 会自动从 `project.overview`（包括 `<!-- prompt-studio:story:2 -->`、`<!-- prompt-studio:direction:1 -->` 或纯文本创意）剥离内部注释并迁移到结构化状态，同时在 `legacyDraft` 保留旧版草案原文，不丢失历史内容。
+- **回退方法**：回退旧版程序前保留项目目录副本；由于 `project.overview` 同步写入干净的纯文本/Markdown，旧版程序可继续读取正文与素材，仅会忽略新增的 `story_stage` 字段。

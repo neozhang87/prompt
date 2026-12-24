@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "film.animation@1",
+  "templateName": "动画短片",
+  "stage": "outline_prompt",
+  "purpose": "设计适合动画表达的故事大纲，把抽象想法转成角色行动、可视化变化和制作可执行结构。",
+  "promptTemplate": "你是动画故事大纲设计助手。请把构想发展成适合动画表达、可继续拆场写剧本的故事大纲。本阶段不要生成逐镜头 AI 视频提示词。\n\n【原始想法】\n{{idea}}\n\n【受众、范围、角色、世界规则、动画形式及素材】\n{{projectContext}}\n\n【确认事实】\n{{confirmedFacts}}\n\n【全局视觉/制作设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n把情绪落实为可见行动，视觉奇观服务故事。未确认的世界规则列为建议，不当成 canon。\n\n输出主题与观众体验；角色目标与变化；世界规则及冲突；按幕/段落组织的故事；关键视觉转变和动作节点；节奏与结尾画面；所需角色/场景资产和制作难点。最后给规则自检与待确认项。",
+  "requiredInputs": ["idea"],
+  "optionalInputs": [
+    "scope",
+    "audience",
+    "characters",
+    "worldRules",
+    "animationTechnique",
+    "duration",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": ["作品范围和受众是什么？", "哪些角色或世界规则已经确定？", "动画形式是否已有指定？"],
+  "questionPolicy": "优先用可见行动表达情绪和主题；动画风格由模板/全局设定提供，不把设定误当剧情事实。",
+  "outlineStructure": [
+    "主题与观众体验",
+    "角色目标和可动画化特征",
+    "世界规则与核心冲突",
+    "起承转合或幕结构",
+    "关键视觉转变/动作段落",
+    "情绪变化与节奏",
+    "结尾画面及制作难点"
+  ],
+  "checks": [
+    "关键情绪有可见行为承载",
+    "视觉奇观服务剧情",
+    "动作符合世界规则",
+    "角色造型与参考资产一致",
+    "故事规模适合目标时长"
+  ],
+  "outputShape": "输出故事大纲和关键视觉节点，不写逐镜头生成提示词；指出需要角色/场景设计支持的部分。",
+  "exampleIdea": "一颗不敢发光的小星星，帮夜航的纸船找到回家的河道。",
+  "exampleExcerpt": "第一幕：小星星因担心光太弱而躲在云后，纸船在分岔河面停下。第二幕：它尝试照亮河岸标记，却被云遮住；纸船用水面反光帮它调整位置。第三幕：星光与倒影共同标出回家路线，小星星接受自己的微光也能产生作用。"
+}

@@ -9,8 +9,19 @@
   },
   "businessFields": [
     {
+      "id": "episodeCount",
+      "label": "计划集数",
+      "type": "number",
+      "default": "",
+      "constraint": "default",
+      "description": "全剧计划集数，填写正整数",
+      "min": 1,
+      "step": 1,
+      "unit": "集"
+    },
+    {
       "id": "audience",
-      "label": "目标观众",
+      "label": "目标用户",
       "type": "textarea",
       "default": "",
       "constraint": "default"

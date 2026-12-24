@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "film.documentary@1",
+  "templateName": "纪录片",
+  "stage": "outline_prompt",
+  "purpose": "围绕真实主题、人物或事件建立有证据、有叙事线索的纪录片大纲。",
+  "promptTemplate": "你是纪录片研究与大纲助手。请围绕真实主题建立有证据、有叙事线索的拍摄大纲；不能编造事实、采访或现场观察。\n\n【主题与想法】\n{{idea}}\n\n【核心问题、来源、采访对象、地点、拍摄范围与限制】\n{{projectContext}}\n{{userAnswers}}\n\n【确认事实】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n把已知事实、推测、待验证问题分开；没有来源的主张标待核。不得预写采访原话或预设受访者结论。\n\n输出主题与核心问题；已知证据；人物/地点入口；按时间或问题推进的章节；各章需拍摄/采访的证据；不同观点与反证需求；隐私/伦理风险；材料待核清单及规则自检。",
+  "requiredInputs": ["idea", "subject"],
+  "optionalInputs": [
+    "centralQuestion",
+    "sources",
+    "interviewees",
+    "locations",
+    "accessLimits",
+    "timeSpan",
+    "audience",
+    "duration",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": ["核心问题是什么？", "目前有哪些可核实资料、采访对象或拍摄权限？", "哪些内容不能拍摄或公开？"],
+  "questionPolicy": "事实主张必须标注来源/待核；不编造采访、档案、因果或现场观察。",
+  "outlineStructure": [
+    "主题与核心问题",
+    "已知事实和证据来源",
+    "人物/地点及叙事入口",
+    "按时间或问题推进的章节结构",
+    "每段需要取得的画面/采访证据",
+    "观点边界与相反证据",
+    "伦理、隐私和待核事项"
+  ],
+  "checks": [
+    "事实与推测分开",
+    "叙事结论有证据支撑",
+    "避免预设结论后选择性取材",
+    "涉及个人隐私与风险时提出保护措施",
+    "明确尚未取得的材料"
+  ],
+  "outputShape": "输出调查与拍摄大纲，区分已知事实、待验证问题和创作性连接；不写不存在的采访原话。",
+  "exampleIdea": "记录一条老街上的修伞铺如何应对社区变化。",
+  "exampleExcerpt": "第一部分：说明街区变化背景，需用公开资料核实；第二部分：跟随修伞师傅的一天，记录真实工作流程；第三部分：采访顾客与周边商户，呈现不同观点；结尾回到修伞铺未来。人物观点在采访前保持开放，不能预写为统一结论。"
+}

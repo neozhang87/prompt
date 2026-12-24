@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "film.series@1",
+  "templateName": "连续短剧",
+  "stage": "outline_prompt",
+  "purpose": "从一句故事想法规划持续推进的系列主线与逐集故事，兼顾单集满足感、连续性和结尾钩子。",
+  "requiredInputs": ["idea"],
+  "optionalInputs": [
+    "audience",
+    "episodeCount",
+    "episodeDuration",
+    "platform",
+    "characters",
+    "genre",
+    "emotion",
+    "conflictStyle",
+    "endingStyle",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": ["预期集数或单集时长范围是什么？", "观众是谁，情绪基调是什么？", "哪些角色、关系或结局方向已确定？"],
+  "questionPolicy": "若集数未定，给出可调整的建议规模并说明假设；不把短视频套路当硬规则。",
+  "exampleIdea": "一位社区维修师每周帮邻居解决一个小麻烦，却逐渐发现大家都在回避同一件旧事。",
+  "episodeGuide": {
+    "fixed": "全剧共 {{count}} 集，规模已确定，不得增减或要求重新确认。",
+    "missing": "根据故事容量建议集数并说明依据，标为待确认。"
+  },
+  "steps": [
+    {
+      "id": "direction",
+      "title": "连续短剧创作方向",
+      "boundary": "本阶段只写创作方案。不要拟定剧名、人名、世界规则、谜底、结局、资产清单、阶段集号或分集剧情。",
+      "checks": ["保留原始创意中的人物身份、事件频率、数量与因果关系。"],
+      "fields": [
+        {
+          "id": "core_concept",
+          "label": "一句话核心构想",
+          "description": "仅用原始信息概括人物、异常与悬念。"
+        },
+        {
+          "id": "theme_experience",
+          "label": "主题与观众体验",
+          "description": "说明适合的受众、主题和情绪体验，区分已给条件与建议。"
+        },
+        {
+          "id": "directions",
+          "label": "核心创作方案",
+          "description": "确定类型和叙事视角，写清主角想要什么、遇到什么阻力、必须作出什么选择，以及选择的后果如何引出下一轮冲突。用原始创意中的具体细节串起这条因果链。"
+        },
+        {
+          "id": "capacity",
+          "label": "篇幅可行性",
+          "description": "结合全剧规模，具体解释冲突如何变化、何处容易重复、如何避免注水。若规模有风险请直说。可建议未定的单集时长及依据。"
+        },
+        {
+          "id": "pending_decisions",
+          "label": "待确认事项",
+          "description": "只列仍需用户决定的关键事项，最多三项。没有则写“无”。"
+        }
+      ],
+      "contextPolicy": {
+        "domain": "story",
+        "generationRules": {
+          "builtin.GOAL.01": "解释核心悬念为什么能吸引目标观众，情绪体验如何服务主题。",
+          "builtin.DR.01": "说明主角的选择怎样带来新的后果，使冲突持续变化。",
+          "builtin.DR.05": "说明观众追看下一集的理由，避免只靠重复反转。"
+        }
+      }
+    },
+    {
+      "id": "setting",
+      "title": "连续短剧故事设定",
+      "boundary": "沿用选定方向，只提议故事设定，不排集号或分集。",
+      "checks": ["例外须有触发条件、代价与可见证据。"],
+      "fields": [
+        {
+          "id": "world",
+          "label": "世界规则",
+          "description": "说明背景、触发条件、结果、限制与例外。"
+        },
+        {
+          "id": "cast",
+          "label": "主要人物",
+          "description": "列出人物目标、关系、知情范围与变化。"
+        },
+        {
+          "id": "conflict",
+          "label": "核心矛盾与结局",
+          "description": "说明矛盾如何升级、真相依据和收束方式。"
+        },
+        {
+          "id": "pending_decisions",
+          "label": "待确认事项",
+          "description": "列出影响主线的设定选择及后果。"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "连续短剧全剧大纲",
+      "boundary": "只做全剧结构和阶段区间，不逐集展开。",
+      "checks": ["阶段从第一集连续覆盖至末集，无重叠、无缺口，核算各段集数之和。"],
+      "fields": [
+        {
+          "id": "series_outline",
+          "label": "全剧主线",
+          "description": "概括开端、转折、高潮和收束。"
+        },
+        {
+          "id": "phases",
+          "label": "阶段规划",
+          "description": "表格列出起止集号、集数、目标、转折、人物变化和交接状态。"
+        },
+        {
+          "id": "clues",
+          "label": "伏笔与回收",
+          "description": "记录线索的埋设阶段、知情来源、兑现阶段及遗留风险。"
+        },
+        {
+          "id": "candidate_assets",
+          "label": "候选资产",
+          "description": "按角色、场景、道具列名称、用途和出现阶段，不锁定造型。"
+        }
+      ]
+    },
+    {
+      "id": "episodes",
+      "title": "连续短剧分集大纲",
+      "boundary": "仅展开指定区间，不写完整剧本、分镜或视频提示词。",
+      "checks": ["核对物主与持有人、人物知情来源和世界规则，剧情升级需解释例外。"],
+      "fields": [
+        {
+          "id": "episodes",
+          "label": "分集推进",
+          "description": "按集号列目标、触发、行动、转折、情绪、结尾及承接。禁止跳号或合并。"
+        },
+        {
+          "id": "visual_nodes",
+          "label": "关键视觉节点",
+          "description": "按集列出推动剧情的可见变化，说明观众由此得知什么。无需镜头参数。"
+        },
+        {
+          "id": "candidate_assets",
+          "label": "资产变化",
+          "description": "按角色、场景、道具分别列出名称、用途、首次出现集数、关键状态变化和关联集数。标明候选，沿用已有名称。暂不确定造型与材质细节。"
+        },
+        {
+          "id": "ai_review",
+          "label": "连续性检查",
+          "description": "逐项对照分集正文和资产表，核对事件触发与例外、物品归属与持有人、角色知情来源、线索回收和结局。先修正能确定的矛盾。给出集数和具体证据，无法确定的列出冲突双方及修正建议，避免只答“是”。"
+        },
+        {
+          "id": "handoff",
+          "label": "续写交接",
+          "description": "列实际完成区间、末尾状态、未回收线索。未写完时注明下次起点，末集完成后停止。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "workflowTemplateId": "music.video@1",
+  "templateName": "音乐 MV",
+  "stage": "outline_prompt",
+  "purpose": "根据歌曲情绪、段落和节拍构建视觉概念与可剪辑的 MV 大纲。",
+  "promptTemplate": "你是音乐 MV 视觉大纲助手。请将音乐与构想组织成可剪辑的视觉大纲；本阶段不写逐镜头视频模型提示词。\n\n【想法与音乐简介】\n{{idea}}\n{{userAnswers}}\n\n【歌词/段落/时间点、艺人、表演需求、视觉母题和素材】\n{{projectContext}}\n\n【确认事实及原歌词】\n{{confirmedFacts}}\n\n【全局设定】\n{{globalSettings}}\n\n【启用规则】\n{{enabledRules}}\n\n【避免内容】\n{{avoid}}\n\n没有音频分析结果时不得编造 BPM 或精确节拍；按实际提供的段落信息组织。\n\n输出歌曲情绪曲线和核心视觉概念；视觉母题及变化；按前奏/主歌/副歌/桥段/尾奏等实际结构列画面大纲；区分表演线和叙事线；标记关键节拍、转场、高潮和结尾。注明时间点、歌词及素材待核项，并进行规则自检。",
+  "requiredInputs": ["idea", "songOrMusicBrief"],
+  "optionalInputs": [
+    "lyrics",
+    "songSections",
+    "tempo",
+    "artist",
+    "audience",
+    "visualMotifs",
+    "performanceNeeds",
+    "rightsNotes",
+    "globalSettings",
+    "enabledRules",
+    "confirmedFacts",
+    "assets",
+    "avoid"
+  ],
+  "questions": [
+    "歌曲有哪些段落及时间点？",
+    "是否需要艺人表演、叙事线或两者结合？",
+    "哪些歌词/人物形象/视觉符号必须保留？"
+  ],
+  "questionPolicy": "没有音频分析数据时不虚构 BPM 和精确节拍；歌词引用按用户提供原文处理。",
+  "outlineStructure": [
+    "歌曲情绪曲线与核心视觉概念",
+    "主视觉母题和变化规则",
+    "按歌曲段落划分的画面大纲",
+    "表演线与叙事线关系",
+    "关键节拍/转场/视觉高潮",
+    "结尾收束方式",
+    "版权和素材待确认项"
+  ],
+  "checks": [
+    "画面变化响应音乐结构",
+    "视觉母题有发展而非机械重复",
+    "表演与叙事互不冲突",
+    "高潮位置有层次",
+    "未知节拍数据明确标待核"
+  ],
+  "outputShape": "按前奏、主歌、副歌、桥段、尾奏等实际结构组织大纲；段落名称和时间以用户音频/标注为准。",
+  "exampleIdea": "一首关于离开家乡的歌，用一列不断向前的夜班火车表现成长。",
+  "exampleExcerpt": "主歌：乘客独坐车窗边，窗外熟悉街景逐渐退远；副歌：车窗反射中出现不同年龄的自己，画面由封闭车厢扩展到开阔夜景；桥段：列车短暂停靠，主角选择不下车；尾奏：天亮后窗外出现新城市，保留离开与抵达并存的情绪。具体段落边界待按音频确认。"
+}

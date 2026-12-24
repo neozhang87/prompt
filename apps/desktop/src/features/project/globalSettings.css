@@ -1,107 +1,417 @@
 /* 全局设定采用紧凑的桌面设置页，导航、字段和约束分别承担固定布局。 */
 .projectDialog.globalSettingsDialog {
-  width:min(1040px,94vw);height:min(84vh,760px);max-height:94vh;
-  padding:0;border:1px solid #d8e1da;border-radius:9px;
-  overflow:hidden;display:flex;flex-direction:column;background:#fff;
-  box-shadow:0 16px 56px #152b212e
+  width: min(1040px, 94vw);
+  height: min(84vh, 760px);
+  max-height: 94vh;
+  padding: 0;
+  border: 1px solid #d8e1da;
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: 0 16px 56px #152b212e;
 }
-.projectDialog.globalSettingsDialog:not([open]){display:none}
-.globalSettingsDialog>.row:first-child {
-  flex:none;min-height:47px;padding:0 16px;
-  border-bottom:1px solid #e3e8e4;background:#fafcfb
+.projectDialog.globalSettingsDialog:not([open]) {
+  display: none;
 }
-.globalDialogTitle h2 {margin:0;font-size:15px;font-weight:600;letter-spacing:.1px}
-.globalSettingsDialog>.row:first-child>button {width:28px;height:28px;font-size:21px;line-height:1;padding:0;color:#6c7a71;border-radius:4px}
-.globalSettingsDialog>.row:first-child>button:hover{color:#b43d38;background:#f9e7e5}
+.globalSettingsDialog > .row:first-child {
+  flex: none;
+  min-height: 47px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e3e8e4;
+  background: #fafcfb;
+}
+.globalDialogTitle h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+.globalSettingsDialog > .row:first-child > button {
+  width: 28px;
+  height: 28px;
+  font-size: 21px;
+  line-height: 1;
+  padding: 0;
+  color: #6c7a71;
+  border-radius: 4px;
+}
+.globalSettingsDialog > .row:first-child > button:hover {
+  color: #b43d38;
+  background: #f9e7e5;
+}
 .globalSettingsDialog .projectEditorMeta {
-  padding:9px 16px;display:flex;flex-wrap:wrap;align-items:center;
-  gap:8px 16px;border-bottom:1px solid #e3e8e4;flex:none
+  padding: 9px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  border-bottom: 1px solid #e3e8e4;
+  flex: none;
 }
-.globalSettingsDialog .projectName {margin:0;gap:8px;font-size:12px;flex:1;min-width:210px;max-width:420px;white-space:nowrap}
-.globalSettingsDialog .projectName input {padding:5px 8px;min-width:0;height:30px;border-radius:4px}
-.globalSettingsDialog .workflowSelect {white-space:nowrap;flex:none}
-.globalSettingsDialog .workflowSelect select {height:30px;font-size:12px;padding:3px 8px;border-radius:4px}
-.globalSettingsDialog .projectEditorMeta .tabs {margin-left:auto;padding:2px;background:#edf2ee;border-radius:5px;gap:1px}
-.globalSettingsDialog .projectEditorMeta .tabs button {height:28px;padding:3px 11px;font-size:12px;border-radius:3px}
-.globalSettingsDialog .projectEditorMeta .tabs button[aria-pressed=true] {box-shadow:0 1px 2px #20352c15}
-.globalSettings {display:grid;grid-template-columns:168px minmax(0,1fr);min-height:0;overflow:hidden}
-.globalSettingsDialog .globalSettings {flex:1;height:auto;margin:0}
+.globalSettingsDialog .projectName {
+  margin: 0;
+  gap: 8px;
+  font-size: 12px;
+  flex: 1;
+  min-width: 210px;
+  max-width: 420px;
+  white-space: nowrap;
+}
+.globalSettingsDialog .projectName input {
+  padding: 5px 8px;
+  min-width: 0;
+  height: 30px;
+  border-radius: 4px;
+}
+.globalSettingsDialog .workflowSelect {
+  white-space: nowrap;
+  flex: none;
+}
+.globalSettingsDialog .workflowSelect select {
+  height: 30px;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.globalSettingsDialog .projectEditorMeta .tabs {
+  margin-left: auto;
+  padding: 2px;
+  background: #edf2ee;
+  border-radius: 5px;
+  gap: 1px;
+}
+.globalSettingsDialog .projectEditorMeta .tabs button {
+  height: 28px;
+  padding: 3px 11px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+.globalSettingsDialog .projectEditorMeta .tabs button[aria-pressed='true'] {
+  box-shadow: 0 1px 2px #20352c15;
+}
+.globalSettings {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+.globalSettingsDialog .globalSettings {
+  flex: 1;
+  height: auto;
+  margin: 0;
+}
 .globalSettings nav {
-  display:flex;flex-direction:column;gap:2px;overflow:auto;scrollbar-width:thin;
-  background:#f6f8f6;border-right:1px solid #e0e6e0;padding:10px 7px
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  scrollbar-width: thin;
+  background: #f6f8f6;
+  border-right: 1px solid #e0e6e0;
+  padding: 10px 7px;
 }
 .globalSettings nav button {
-  position:relative;display:flex;justify-content:space-between;gap:5px;text-align:left;
-  width:100%;min-height:32px;padding:6px 9px 6px 12px;border-radius:4px;font-size:12px;color:#536359
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  text-align: left;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 9px 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #536359;
 }
-.globalSettings nav button[aria-pressed=true] {background:#e3eee6;color:#255d45;font-weight:600}
-.globalSettings nav button[aria-pressed=true]::before {position:absolute;left:0;top:5px;bottom:5px;width:3px;background:#397b5b;border-radius:2px;content:''}
-.globalLockedCount {font-size:10px;color:#a66b61;background:#f4e9e5;border-radius:3px;padding:1px 4px;white-space:nowrap}
-.globalSettingsContent {min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;padding:16px 22px 22px;background:#fff}
-.globalSettingsContent h3 {font-size:15px;font-weight:600;margin:0}
-.globalGroupTitle {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0 0 13px;border-bottom:1px solid #dfe7df}
-.globalGroupTitle>button {font-size:11px;color:#658070;border:1px solid #e0e7e1;border-radius:4px;padding:5px 9px}
-.globalHiddenCount {display:block;margin-top:4px;font-size:11px;color:#98702b}
-.globalSettingsGrid {display:flex;flex-direction:column}
+.globalSettings nav button[aria-pressed='true'] {
+  background: #e3eee6;
+  color: #255d45;
+  font-weight: 600;
+}
+.globalSettings nav button[aria-pressed='true']::before {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  background: #397b5b;
+  border-radius: 2px;
+  content: '';
+}
+.globalLockedCount {
+  font-size: 10px;
+  color: #a66b61;
+  background: #f4e9e5;
+  border-radius: 3px;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+.globalSettingsContent {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 16px 22px 22px;
+  background: #fff;
+}
+.globalSettingsContent h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+.globalGroupTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 13px;
+  border-bottom: 1px solid #dfe7df;
+}
+.globalGroupTitle > button {
+  font-size: 11px;
+  color: #658070;
+  border: 1px solid #e0e7e1;
+  border-radius: 4px;
+  padding: 5px 9px;
+}
+.globalHiddenCount {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #98702b;
+}
+.globalSettingsGrid {
+  display: flex;
+  flex-direction: column;
+}
 .globalField {
-  display:grid;grid-template-columns:minmax(110px,1fr) minmax(180px,2.15fr) 102px;
-  align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf0ed;min-width:0
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(180px, 2.15fr) 102px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0ed;
+  min-width: 0;
 }
-.globalFieldHeading {min-width:0}
-.globalFieldHeading strong {font-size:12px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}
-.globalFieldControl {min-width:0}
-.globalFieldControl select,.globalFieldControl input:not([type=checkbox]),.projectDialog .globalFieldControl textarea {
-  width:100%;min-width:0;box-sizing:border-box;border:1px solid #d6dfd7;
-  background:#fff;border-radius:4px;padding:6px 9px;font:inherit;font-size:12px;color:#293e32
+.globalFieldHeading {
+  min-width: 0;
 }
-.globalFieldControl select,.globalFieldControl input:not([type=checkbox]) {height:32px}
-.globalFieldControl :is(select,input,textarea):focus-visible {outline:2px solid #80af95;outline-offset:1px}
+.globalFieldHeading strong {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.globalFieldControl {
+  min-width: 0;
+}
+.globalFieldControl select,
+.globalFieldControl input:not([type='checkbox']),
+.projectDialog .globalFieldControl textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #d6dfd7;
+  background: #fff;
+  border-radius: 4px;
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12px;
+  color: #293e32;
+}
+.globalFieldControl select,
+.globalFieldControl input:not([type='checkbox']) {
+  height: 32px;
+}
+.globalFieldControl :is(select, input, textarea):focus-visible {
+  outline: 2px solid #80af95;
+  outline-offset: 1px;
+}
 .globalConstraint {
-  width:100%;min-width:0;height:28px;font:inherit;font-size:11px;padding:3px 5px;
-  border:1px solid #dce5dd;border-radius:4px;background:#f5f8f5;color:#52675a
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  font: inherit;
+  font-size: 11px;
+  padding: 3px 5px;
+  border: 1px solid #dce5dd;
+  border-radius: 4px;
+  background: #f5f8f5;
+  color: #52675a;
 }
-.globalConstraint[data-constraint=locked] {background:#fbefed;color:#a24b43;border-color:#efdad6}
-.globalConstraint[data-constraint=reference] {background:#f0f3f9;color:#52688b;border-color:#e0e6f0}
-.globalNumber {display:flex;align-items:center;gap:8px}
-.globalNumber input {max-width:144px}
-.globalNumber span {font-size:11px;color:#89948c;white-space:nowrap}
-.projectDialog .globalFieldControl textarea {height:76px;min-height:56px;line-height:1.5;resize:vertical}
-.globalField[data-wide=true] {align-items:start}
-.globalField[data-wide=true] .globalFieldHeading,.globalField[data-wide=true] .globalConstraint {margin-top:6px}
-.globalOptionList {display:flex;flex-wrap:wrap;gap:7px 12px;padding:7px;border:1px solid #d6dfd7;border-radius:4px;min-height:32px}
-.globalOptionList label,.globalBoolean label {display:flex;align-items:center;gap:5px;font-size:12px}
-.globalOptionList input,.globalBoolean input {accent-color:#397b5b}
-.globalBoolean {display:flex;gap:8px;align-items:center;min-height:32px}
-.globalBoolean button {font-size:11px;color:#728078}
-.globalSettingsDialog>.actions {flex:none;margin:0;min-height:54px;padding:10px 16px;border-top:1px solid #dfe7df;background:#fafcfb;gap:8px}
-.globalSettingsDialog>.actions small {margin-right:auto;font-size:12px;color:#67796e}
-.globalSettingsDialog>.actions .primary {font-size:12px;padding:7px 18px;border-radius:4px}
-.globalSettingsDialog>.actions .outline {border-radius:4px;padding:7px 15px}
-.globalSettingsDialog>[role=alert] {flex:none;padding:4px 16px}
-@media(max-width:800px){
-  .globalSettings{grid-template-columns:132px minmax(0,1fr)}
-  .globalSettingsContent{padding:12px}
-  .globalField{grid-template-columns:minmax(0,1fr) 100px;gap:7px 10px;padding:10px 0}
-  .globalFieldHeading{grid-column:1/-1}
-  .globalField[data-wide=true] .globalFieldHeading,.globalField[data-wide=true] .globalConstraint{margin-top:0}
+.globalConstraint[data-constraint='locked'] {
+  background: #fbefed;
+  color: #a24b43;
+  border-color: #efdad6;
+}
+.globalConstraint[data-constraint='reference'] {
+  background: #f0f3f9;
+  color: #52688b;
+  border-color: #e0e6f0;
+}
+.globalNumber {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.globalNumber input {
+  max-width: 144px;
+}
+.globalNumber span {
+  font-size: 11px;
+  color: #89948c;
+  white-space: nowrap;
+}
+.projectDialog .globalFieldControl textarea {
+  height: 76px;
+  min-height: 56px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.globalField[data-wide='true'] {
+  align-items: start;
+}
+.globalField[data-wide='true'] .globalFieldHeading,
+.globalField[data-wide='true'] .globalConstraint {
+  margin-top: 6px;
+}
+.globalOptionList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  padding: 7px;
+  border: 1px solid #d6dfd7;
+  border-radius: 4px;
+  min-height: 32px;
+}
+.globalOptionList label,
+.globalBoolean label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.globalOptionList input,
+.globalBoolean input {
+  accent-color: #397b5b;
+}
+.globalBoolean {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+}
+.globalBoolean button {
+  font-size: 11px;
+  color: #728078;
+}
+.globalSettingsDialog > .actions {
+  flex: none;
+  margin: 0;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-top: 1px solid #dfe7df;
+  background: #fafcfb;
+  gap: 8px;
+}
+.globalSettingsDialog > .actions small {
+  margin-right: auto;
+  font-size: 12px;
+  color: #67796e;
+}
+.globalSettingsDialog > .actions .primary {
+  font-size: 12px;
+  padding: 7px 18px;
+  border-radius: 4px;
+}
+.globalSettingsDialog > .actions .outline {
+  border-radius: 4px;
+  padding: 7px 15px;
+}
+.globalSettingsDialog > [role='alert'] {
+  flex: none;
+  padding: 4px 16px;
+}
+@media (max-width: 800px) {
+  .globalSettings {
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+  .globalSettingsContent {
+    padding: 12px;
+  }
+  .globalField {
+    grid-template-columns: minmax(0, 1fr) 100px;
+    gap: 7px 10px;
+    padding: 10px 0;
+  }
+  .globalFieldHeading {
+    grid-column: 1/-1;
+  }
+  .globalField[data-wide='true'] .globalFieldHeading,
+  .globalField[data-wide='true'] .globalConstraint {
+    margin-top: 0;
+  }
 }
 /* 基本设定精简为常用字段；展开高级设定后可编辑各字段约束。 */
-.globalSettings nav .globalAdvancedLabel {margin:10px 0 2px;padding:10px 9px 5px;border-top:1px solid #e0e6e0;font-weight:600;color:#506859;font-size:12px}
-.globalSettings nav .globalBasicLabel {padding:5px 9px;font-weight:600;color:#506859;font-size:12px}
-.globalSettings nav .globalAdvancedNav {padding-left:20px}
-.globalSettingsContent[data-basic=true][data-advanced=false] .globalField {grid-template-columns:minmax(120px,1fr) minmax(180px,2.5fr)}
-.globalSettingsContent[data-basic=true] .globalField[data-field="art.styleAnchor"],
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.requirements"],
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.prohibitions"] {grid-template-columns:minmax(0,1fr) max-content;gap:8px}
-.globalSettingsContent[data-basic=true] .globalField[data-field="art.styleAnchor"] .globalFieldHeading,
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.requirements"] .globalFieldHeading,
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.prohibitions"] .globalFieldHeading {grid-row:1;grid-column:1}
-.globalSettingsContent[data-basic=true] .globalField[data-field="art.styleAnchor"] .globalFieldControl,
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.requirements"] .globalFieldControl,
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.prohibitions"] .globalFieldControl {grid-row:2;grid-column:1/-1}
-.globalSettingsContent[data-basic=true] .globalField[data-field="art.styleAnchor"] .globalConstraint,
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.requirements"] .globalConstraint,
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.prohibitions"] .globalConstraint {grid-row:1;grid-column:2;width:102px;margin:0}
-.projectDialog .globalSettingsContent[data-basic=true] .globalFieldControl textarea {height:105px;min-height:72px}
-.globalSettingsContent[data-basic=true] .globalField[data-field="business.prohibitions"] textarea {background:#fff8f7;border-color:#ebd8d4}
-@media(max-width:720px){.globalSettingsContent[data-basic=true][data-advanced=false] .globalField{grid-template-columns:minmax(0,1fr)}}
+.globalSettings nav .globalAdvancedLabel {
+  margin: 10px 0 2px;
+  padding: 10px 9px 5px;
+  border-top: 1px solid #e0e6e0;
+  font-weight: 600;
+  color: #506859;
+  font-size: 12px;
+}
+.globalSettings nav .globalBasicLabel {
+  padding: 5px 9px;
+  font-weight: 600;
+  color: #506859;
+  font-size: 12px;
+}
+.globalSettings nav .globalAdvancedNav {
+  padding-left: 20px;
+}
+.globalSettingsContent[data-basic='true'][data-advanced='false'] .globalField {
+  grid-template-columns: minmax(120px, 1fr) minmax(180px, 2.5fr);
+}
+.globalSettingsContent[data-basic='true'] .globalField[data-field='art.styleAnchor'],
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.requirements'],
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.prohibitions'] {
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 8px;
+}
+.globalSettingsContent[data-basic='true'] .globalField[data-field='art.styleAnchor'] .globalFieldHeading,
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.requirements'] .globalFieldHeading,
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.prohibitions'] .globalFieldHeading {
+  grid-row: 1;
+  grid-column: 1;
+}
+.globalSettingsContent[data-basic='true'] .globalField[data-field='art.styleAnchor'] .globalFieldControl,
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.requirements'] .globalFieldControl,
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.prohibitions'] .globalFieldControl {
+  grid-row: 2;
+  grid-column: 1/-1;
+}
+.globalSettingsContent[data-basic='true'] .globalField[data-field='art.styleAnchor'] .globalConstraint,
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.requirements'] .globalConstraint,
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.prohibitions'] .globalConstraint {
+  grid-row: 1;
+  grid-column: 2;
+  width: 102px;
+  margin: 0;
+}
+.projectDialog .globalSettingsContent[data-basic='true'] .globalFieldControl textarea {
+  height: 105px;
+  min-height: 72px;
+}
+.globalSettingsContent[data-basic='true'] .globalField[data-field='business.prohibitions'] textarea {
+  background: #fff8f7;
+  border-color: #ebd8d4;
+}
+@media (max-width: 720px) {
+  .globalSettingsContent[data-basic='true'][data-advanced='false'] .globalField {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

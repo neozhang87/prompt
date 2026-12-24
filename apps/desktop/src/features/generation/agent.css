@@ -1,35 +1,152 @@
-.agentPanel:not([hidden]){position:relative;display:flex;flex-direction:column;flex:none;max-width:min(46vw,680px);background:#fafbf9;border-left:1px solid var(--line);font-size:13px}
-.agentHeader,.agentTools,.agentActions{display:flex;align-items:center;gap:6px}
-.agentHeader{height:36px;flex:none;border-bottom:1px solid var(--line);padding:0 10px}
-.agentHeader strong{margin-right:auto}
-.agentHeader button{font-size:17px}
-.agentResize{position:absolute;left:-4px;width:8px;top:0;bottom:0;cursor:col-resize;touch-action:none;z-index:3}
-.agentResize:hover{background:#43836333}
-.agentLog{flex:1;min-height:0;overflow:auto;padding:14px;overflow-wrap:anywhere;line-height:1.65}
-.agentIntro,.agentLog small,.agentTools span{color:#647569}
-.agentQuestion,.agentAnswer{user-select:text;white-space:pre-wrap}
-.agentQuestion{background:#e5f0e9;border-radius:10px;padding:8px 12px;margin:6px 0 12px auto;width:fit-content;max-width:92%}
-.agentAnswer{margin:5px 0}
-.agentAnswer .markdownBody{white-space:normal}
-.agentLog article{margin-bottom:20px}
-.agentActions{justify-content:flex-end}
-.agentActions button{padding:4px 10px;border-radius:5px;font-size:12px}
-.agentComposer{margin:10px;padding:9px;background:white;border:1px solid #cddbd2;border-radius:9px}
-.agentComposer:focus-within{border-color:#65947b}
-.agentTools span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.agentTools select{max-width:70%;font:inherit;border:0;color:var(--green);background:transparent}
-.agentComposer textarea{display:block;height:96px;min-height:0;margin:5px 0}
-.studioBody:has(.agentPanel:not([hidden])) .appFrame{--side:clamp(170px,var(--size-side,220px),max(170px,calc(100vw - 900px)))}
-@container (max-width:540px){
-.studioBody:has(.agentPanel:not([hidden])) .appFrame main .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
-.studioBody:has(.agentPanel:not([hidden])) .appFrame main .workspace>.divider-split{display:none}
+.agentPanel:not([hidden]) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  max-width: min(46vw, 680px);
+  background: #fafbf9;
+  border-left: 1px solid var(--line);
+  font-size: 13px;
+}
+.agentHeader,
+.agentTools,
+.agentActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.agentHeader {
+  height: 36px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  padding: 0 10px;
+}
+.agentHeader strong {
+  margin-right: auto;
+}
+.agentHeader button {
+  font-size: 17px;
+}
+.agentResize {
+  position: absolute;
+  left: -4px;
+  width: 8px;
+  top: 0;
+  bottom: 0;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 3;
+}
+.agentResize:hover {
+  background: #43836333;
+}
+.agentLog {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.agentIntro,
+.agentLog small,
+.agentTools span {
+  color: #647569;
+}
+.agentQuestion,
+.agentAnswer {
+  user-select: text;
+  white-space: pre-wrap;
+}
+.agentQuestion {
+  background: #e5f0e9;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 6px 0 12px auto;
+  width: fit-content;
+  max-width: 92%;
+}
+.agentAnswer {
+  margin: 5px 0;
+}
+.agentAnswer .markdownBody {
+  white-space: normal;
+}
+.agentLog article {
+  margin-bottom: 20px;
+}
+.agentActions {
+  justify-content: flex-end;
+}
+.agentActions button {
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.agentComposer {
+  margin: 10px;
+  padding: 9px;
+  background: white;
+  border: 1px solid #cddbd2;
+  border-radius: 9px;
+}
+.agentComposer:focus-within {
+  border-color: #65947b;
+}
+.agentTools span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agentTools select {
+  max-width: 70%;
+  font: inherit;
+  border: 0;
+  color: var(--green);
+  background: transparent;
+}
+.agentComposer textarea {
+  display: block;
+  height: 96px;
+  min-height: 0;
+  margin: 5px 0;
+}
+.studioBody:has(.agentPanel:not([hidden])) .appFrame {
+  --side: clamp(170px, var(--size-side, 220px), max(170px, calc(100vw - 900px)));
+}
+@container (max-width:540px) {
+  .studioBody:has(.agentPanel:not([hidden])) .appFrame main .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .studioBody:has(.agentPanel:not([hidden])) .appFrame main .workspace > .divider-split {
+    display: none;
+  }
 }
 
-.agentActions{flex-wrap:wrap}
+.agentActions {
+  flex-wrap: wrap;
+}
 
 /* 右侧聊天栏与首页、工作台同层布局，共享窗口剩余高度。 */
-.studioBody {display:flex;height:calc(100% - 40px);min-height:0;overflow:hidden}
-.studioBody > :is(.dashboard,.appFrame) {flex:1;min-width:0;height:100%}
-.homeAgentSwitch {margin-left:auto}
-.studioBody:has(.agentPanel:not([hidden])) .dashboard {grid-template-columns:150px minmax(0,1fr)}
-.studioBody:has(.agentPanel:not([hidden])) .dashboardTools {flex-wrap:wrap}
+.studioBody {
+  display: flex;
+  height: calc(100% - 40px);
+  min-height: 0;
+  overflow: hidden;
+}
+.studioBody > :is(.dashboard, .appFrame) {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.homeAgentSwitch {
+  margin-left: auto;
+}
+.studioBody:has(.agentPanel:not([hidden])) .dashboard {
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+.studioBody:has(.agentPanel:not([hidden])) .dashboardTools {
+  flex-wrap: wrap;
+}

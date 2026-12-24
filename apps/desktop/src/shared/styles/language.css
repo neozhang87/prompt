@@ -1,7 +1,41 @@
-.appHeader .localeTrigger {padding:4px 8px;font-size:12px;white-space:nowrap;color:var(--green);background:transparent}
-body:has(.projectDialog[open]) .appHeader .localeTrigger,.appHeader .brand + .localeTrigger {margin-left:auto}
-.appHeader .localeTrigger:hover,.appHeader .localeTrigger[data-state=open],.localeMenu [data-highlighted] {background:#edf4ef}
-.localeMenu {z-index:1000;min-width:140px;padding:4px;background:white;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 16px #10261a20}
-.localeMenu [role=menuitemradio] {display:flex;justify-content:space-between;padding:6px 10px;font-size:13px;border-radius:4px;outline:none;cursor:pointer}
-.localeMenu [data-state=checked] {color:var(--green);font-weight:600}
-:lang(en).activityRail small {font-size:10px}
+.appHeader .localeTrigger {
+  padding: 4px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--green);
+  background: transparent;
+}
+body:has(.projectDialog[open]) .appHeader .localeTrigger,
+.appHeader .brand + .localeTrigger {
+  margin-left: auto;
+}
+.appHeader .localeTrigger:hover,
+.appHeader .localeTrigger[data-state='open'],
+.localeMenu [data-highlighted] {
+  background: #edf4ef;
+}
+.localeMenu {
+  z-index: 1000;
+  min-width: 140px;
+  padding: 4px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px #10261a20;
+}
+.localeMenu [role='menuitemradio'] {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+.localeMenu [data-state='checked'] {
+  color: var(--green);
+  font-weight: 600;
+}
+:lang(en).activityRail small {
+  font-size: 10px;
+}
